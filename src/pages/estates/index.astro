@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import EstateCard from '../../components/EstateCard.astro';
+import { sortedEstates, regions, unitTypes, estateTypes } from '../../data/estates';
+
+const types = unitTypes.filter((t) => sortedEstates.some((e) => estateTypes(e).includes(t)));
+const used = regions.filter((r) => sortedEstates.some((e) => e.region === r));
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'NAWL/G housing estates',
+  itemListElement: sortedEstates.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, url: new URL(`/estates/${e.slug}/`, Astro.site).href })),
+}];
+---
+<Base
+  title="Housing Estates for Sale in Ibadan, Enugu, Lagos, Owerri, Kano & Abuja"
+  description="Search NAWL/G housing estates across Nigeria: Agodi Ibadan, Enugu Independence Layout, Yaba and Ojo Lagos, Owerri, Port Harcourt GRA, Abakaliki, Kano, Kaduna and Abuja. Prices and forms online."
+  jsonLd={jsonLd}
+>
+  <section class="section intro">
+    <div class="wrap">
+      <span class="eyebrow">Estates</span>
+      <h1>Secure, well-planned homes across Nigeria.</h1>
+      <p>Every NAWL/G estate is open to serving personnel, veterans and members of the public. Choose an estate to see its gallery, pricing and subscription form.</p>
+      <form class="finder" role="search" onsubmit="return false">
+        <label class="q">
+          <span class="sr">Search estates</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Search by city, estate or home type, e.g. Lagos, terrace" autocomplete="off" />
+        </label>
+        <label class="type">
+          <span class="sr">Home type</span>
+          <select id="type">
+            <option value="">Any home type</option>
+            {types.map((t) => <option>{t}</option>)}
+          </select>
+        </label>
+      </form>
+      <div class="filters" role="group" aria-label="Filter by region">
+        <button type="button" class="on" data-filter="all">All regions</button>
+        {used.map((r) => <button type="button" data-filter={r}>{r}</button>)}
+      </div>
+      <p class="count" id="count" aria-live="polite">{sortedEstates.length} estates</p>
+      <div class="grid">
+        {sortedEstates.map((e, i) => <EstateCard estate={e} index={i} />)}
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p>No estate matches your search.</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="reset">Clear filters</button>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-top: clamp(3rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 16ch; margin: 1rem 0 1.25rem; font-weight: 700; }
+  .intro > .wrap > p { color: var(--slate); max-width: 56ch; font-size: 1.1rem; }
+  .finder { display: grid; gap: 0.75rem; margin-top: 2.5rem; }
+  @media (min-width: 760px) { .finder { grid-template-columns: 1fr 260px; } }
+  .finder .q { position: relative; display: block; }
+  .finder .q svg { position: absolute; left: 1.1rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gray); pointer-events: none; }
+  .finder input, .finder select { width: 100%; height: 56px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); font: inherit; font-size: 1rem; color: var(--ink); }
+  .finder input { padding: 0 1rem 0 3.1rem; }
+  .finder select { padding: 0 1rem; cursor: pointer; }
+  .finder input:focus, .finder select:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .count { color: var(--gray); font-size: 0.9rem; margin: 0 0 1.25rem; }
+  .empty { text-align: center; padding: 4rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--slate); }
+  .empty[hidden] { display: none; }
+  .empty p { margin-bottom: 1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1rem; }
+  .filters button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  :global(.card[hidden]) { display: none; }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const q = document.getElementById('q') as HTMLInputElement;
+  const type = document.getElementById('type') as HTMLSelectElement;
+  const count = document.getElementById('count')!;
+  const empty = document.getElementById('empty')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.grid .card')];
+  let region = 'all';
+
+  function apply() {
+    const words = q.value.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok =
+        (region === 'all' || c.dataset.region === region) &&
+        (!type.value || (c.dataset.types ?? '').split('|').includes(type.value)) &&
+        words.every((w) => (c.dataset.search ?? '').includes(w));
+      c.hidden = !ok;
+      if (ok) { shown++; c.classList.add('is-in'); }
+    });
+    count.textContent = `${shown} ${shown === 1 ? 'estate' : 'estates'}`;
+    empty.hidden = shown > 0;
+    const url = new URL(location.href);
+    url.searchParams.delete('q'); url.searchParams.delete('type'); url.searchParams.delete('region');
+    if (q.value) url.searchParams.set('q', q.value);
+    if (type.value) url.searchParams.set('type', type.value);
+    if (region !== 'all') url.searchParams.set('region', region);
+    history.replaceState(null, '', url);
+  }
+  function setRegion(r: string) {
+    region = r;
+    btns.forEach((x) => x.classList.toggle('on', x.dataset.filter === r));
+  }
+
+  btns.forEach((b) => b.addEventListener('click', () => { setRegion(b.dataset.filter!); apply(); }));
+  q.addEventListener('input', apply);
+  type.addEventListener('change', apply);
+  document.getElementById('reset')!.addEventListener('click', () => { q.value = ''; type.value = ''; setRegion('all'); apply(); });
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('q') || params.has('type') || params.has('region')) {
+    q.value = params.get('q') ?? '';
+    type.value = params.get('type') ?? '';
+    if (params.get('region')) setRegion(params.get('region')!);
+    apply();
+  }
+</script>

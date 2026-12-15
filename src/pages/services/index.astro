@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { subsidiaries } from '../../data/content';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'NAWL/G businesses',
+  itemListElement: subsidiaries.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: new URL(`/services/${s.slug}/`, Astro.site).href })),
+}];
+---
+<Base
+  title="What We Do: Housing, Pharmaceuticals, Printing, Gas & Hospitality"
+  description="NAWL/G runs five businesses for Nigerian Army welfare: housing estates, NADMACO pharmaceuticals, the NAWL/G Printing Press, a subsidised cooking gas plant, and Command Guest Houses with Tarkwa Bay resort."
+  jsonLd={jsonLd}
+>
+  <section class="section intro">
+    <div class="wrap">
+      <span class="eyebrow">What we do</span>
+      <h1>More than real estate.</h1>
+      <p>NAWL/G runs business ventures on behalf of the Nigerian Army. Each one earns sustainable returns that go back into the welfare of personnel, veterans and their families.</p>
+      <div class="list">
+        {subsidiaries.map((s, i) => (
+          <a class="row reveal" href={`/services/${s.slug}/`}>
+            <span class="idx">0{i + 1}</span>
+            <div>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </div>
+            <ul>{s.offers.map((o) => <li>{o}</li>)}</ul>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-top: clamp(3rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 16ch; margin: 1rem 0 1.25rem; font-weight: 700; }
+  .intro > .wrap > p { color: var(--slate); max-width: 58ch; font-size: 1.1rem; }
+  .list { margin-top: 3rem; border-top: 1px solid var(--line); }
+  .row { display: grid; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background 0.25s, padding 0.25s; }
+  @media (min-width: 900px) { .row { grid-template-columns: 4rem 1.3fr 1fr 2rem; align-items: center; gap: 2rem; } }
+  .row:hover { background: var(--white); padding-left: 1rem; padding-right: 1rem; }
+  .idx { font-family: var(--display); color: var(--red); font-weight: 700; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 0.4rem; }
+  .row p { color: var(--slate); max-width: 52ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.92rem; color: var(--slate); }
+  li::before { content: '— '; color: var(--red); }
+  .go { font-size: 1.5rem; color: var(--red); }
+</style>

@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { site, tel } from '../data/site';
+import { sortedEstates } from '../data/estates';
+---
+<footer class="ftr">
+  <div class="wrap grid">
+    <div class="brand">
+      <Logo />
+      <p>{site.legalName}. Sustainable enterprise in service of the welfare of Nigerian Army personnel, veterans and their families.</p>
+    </div>
+    <div>
+      <h3>Estates</h3>
+      <ul>{sortedEstates.slice(0, 6).map((e) => <li><a href={`/estates/${e.slug}/`}>{e.location}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/#leadership">Leadership</a></li>
+        <li><a href="/services/">What we do</a></li>
+        <li><a href="/#news">News</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>{site.address}</li>
+        {site.phones.slice(0, 2).map((p) => <li><a href={tel(p)}>{p}</a></li>)}
+        <li><a href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a></li>
+        <li><a href={site.instagram} rel="noopener" target="_blank">Instagram @nawl.g</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
+    <span class="red">Army Cares</span>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--white); border-top: 4px solid var(--red); padding-top: 4rem; }
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .brand { grid-column: span 1; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; } }
+  .brand p { margin-top: 1rem; color: var(--slate); font-size: 0.92rem; max-width: 36ch; }
+  h3 { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray); font-family: var(--body); font-weight: 600; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.92rem; color: var(--slate); }
+  a { text-decoration: none; }
+  a:hover { color: var(--red); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--gray); }
+  .red { color: var(--red); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+</style>
