@@ -23,7 +23,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   <p class="status" role="status" aria-live="polite"></p>
 </form>
 <style>
-  .cform { display: grid; gap: 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
+  .cform { display: grid; gap: 1.1rem; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
   .row { display: grid; gap: 1.1rem; }
   @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
   label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; }

@@ -94,15 +94,15 @@ const jsonLd = [
   .copy p { font-size: 1.1rem; color: var(--ink); margin-bottom: 1.25rem; max-width: 62ch; }
   .copy img { width: 100%; border-radius: var(--radius); margin-top: 1rem; }
   aside { display: grid; gap: 1.25rem; align-content: start; }
-  .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; background: var(--paper); }
+  .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
   .box h2 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); font-family: var(--body); font-weight: 700; margin-bottom: 1rem; }
   .box--ink { background: var(--ink); color: #fff; border-color: var(--ink); }
   .box--ink a { color: #fff; }
   .box--ink p { margin-bottom: 0.75rem; color: rgb(255 255 255 / 0.85); }
   .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .tags li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.88rem; }
+  .tags li { background: var(--glass-strong); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.88rem; }
   .others { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.5rem; }
-  .others a { display: grid; gap: 0.3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color 0.25s, transform 0.25s; }
+  .others a { display: grid; gap: 0.3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); text-decoration: none; transition: border-color 0.25s, transform 0.25s; }
   .others a:hover { border-color: var(--red); transform: translateY(-2px); }
   .others small { color: var(--red); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
   .others strong { font-family: var(--display); font-stretch: 112%; font-size: 1.2rem; }

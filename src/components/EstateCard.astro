@@ -31,7 +31,7 @@ const imgs = estateImages(e.slug);
   </div>
 </article>
 <style>
-  .card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
+  .card { display: flex; flex-direction: column; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
   .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
   .media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mist); }
   .media :global(.photo) { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
