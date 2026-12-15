@@ -1,6 +1,8 @@
+import { estates } from './estates';
+
 export const stats = [
   { value: '2010', label: 'Established' },
-  { value: '13', label: 'Estates & schemes nationwide' },
+  { value: String(estates.length), label: 'Estates & schemes nationwide' },
   { value: '5', label: 'Operating businesses' },
   { value: '106', label: 'Army hospitals supplied by NADMACO' },
 ];
@@ -45,13 +47,13 @@ export const subsidiaries: Business[] = [
     title: 'Real Estate & Housing',
     short: 'Real estate',
     text: 'Secure, well-planned estates nationwide for serving personnel, veterans and the general public, with outright and instalment payment plans.',
-    offers: ['Houses and serviced plots in 13 estates', 'Separate prices for Armed Forces members', 'Outright and instalment plans'],
+    offers: [`Houses and serviced plots in ${estates.length} estates`, 'Separate prices for Armed Forces members', 'Outright and instalment plans'],
     body: [
       'Housing is NAWL/G’s largest venture. Our estates give serving and retired personnel a realistic route to home ownership, and are open to the general public, which helps fund the welfare portfolio.',
       'The pioneer schemes on Airport Road and at Idu in Abuja are complete and allottees have taken their plots. New estates are now selling in Ibadan, Enugu, Lagos, Owerri, Port Harcourt, Abakaliki, Kano and Kaduna, with houses delivered at semi-finished level, including all external finishes and external doors.',
     ],
     facts: [
-      { value: '13', label: 'Estates and schemes' },
+      { value: String(estates.length), label: 'Estates and schemes' },
       { value: '₦70k', label: 'Form fee for Armed Forces members' },
     ],
     image: '/images/estates/ojo-lagos/01-5-bed-detached-duplex.jpg',
