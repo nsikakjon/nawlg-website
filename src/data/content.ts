@@ -54,7 +54,7 @@ export const subsidiaries: Business[] = [
       { value: '13', label: 'Estates and schemes' },
       { value: '₦70k', label: 'Form fee for Armed Forces members' },
     ],
-    image: '/images/estates/ojo-lagos/thumb/01-5-bed-detached-duplex.jpg',
+    image: '/images/estates/ojo-lagos/01-5-bed-detached-duplex.jpg',
     href: '/estates/',
   },
   {

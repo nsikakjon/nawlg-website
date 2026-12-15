@@ -2,11 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import { subsidiaries } from '../../data/content';
 import { site, tel } from '../../data/site';
+import BizMedia from '../../components/BizMedia.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
   return subsidiaries.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
+const extra = fs.readdirSync(path.join(process.cwd(), 'public/images/services'))
+  .filter((f) => new RegExp(`^${s.slug}-\\d+\\.jpg$`).test(f)).sort().map((f) => `/images/services/${f}`);
 const others = subsidiaries.filter((o) => o.slug !== s.slug);
 const url = new URL(`/services/${s.slug}/`, Astro.site).href;
 const jsonLd = [
@@ -40,6 +45,7 @@ const jsonLd = [
         <p class="lead">{s.text}</p>
         {s.href && <a class="btn btn--red" href={s.href}>Browse estates →</a>}
       </div>
+      <div class="cover"><BizMedia biz={s} tall /></div>
       {s.facts && (
         <div class="facts">{s.facts.map((f) => <div><strong>{f.value}</strong><span>{f.label}</span></div>)}</div>
       )}
@@ -50,7 +56,8 @@ const jsonLd = [
     <div class="wrap body">
       <div class="copy">
         {s.body.map((p) => <p>{p}</p>)}
-        {s.image && <img src={s.image} alt="" loading="lazy" />}
+        {extra.map((src) => <img src={src} alt={s.title} loading="lazy" />)}
+
       </div>
       <aside>
         {s.list && (
@@ -85,6 +92,9 @@ const jsonLd = [
   .head { margin: 2.5rem 0 1rem; max-width: 60rem; }
   h1 { font-size: clamp(2.4rem, 6vw, 5rem); margin: 1rem 0; font-weight: 700; }
   .lead { color: var(--slate); font-size: 1.15rem; max-width: 52ch; margin-bottom: 1.75rem; }
+  .cover { margin-top: 2rem; }
+  .cover :global(.bm) { aspect-ratio: 21 / 8; border-radius: 20px; }
+  @media (max-width: 700px) { .cover :global(.bm) { aspect-ratio: 4 / 3; } }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.5rem; }
   .facts div { background: var(--white); padding: 1.5rem; display: grid; gap: 0.25rem; }
   .facts strong { font-family: var(--display); font-stretch: 118%; font-size: 2.2rem; color: var(--red); }
