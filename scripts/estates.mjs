@@ -108,10 +108,8 @@ const sets = {
     ['_from-banners/kano/k-003.jpg', '4-bed-terrace'],
     ['_from-banners/kano/k-004.jpg', '3-bed-block-of-flats'],
   ],
-  'kaduna-smart-residence': [
-    ['_from-banners/kaduna/k-001.jpg', 'kanta'],
-    ['_from-banners/kaduna/k-000.jpg', 'alkali'],
-  ],
+  'kaduna-alkali': [['_from-banners/kaduna/k-000.jpg', 'alkali']],
+  'kaduna-kanta': [['_from-banners/kaduna/k-001.jpg', 'kanta']],
   'port-harcourt-gra': [
     ['NAWL PORT HARCOURT GRA/Renders/NAWL GRA BORI CAMP CAM 04.jpg', 'duplexes'],
     ['NAWL PORT HARCOURT GRA/Renders/NAWL GRA BORI CAMP CAM 01.jpg', 'street'],

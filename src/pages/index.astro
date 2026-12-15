@@ -52,7 +52,7 @@ const jsonLd = [
         <a class="hero-tag" href="/estates/agodi-ibadan/">
           <small>Now selling</small>
           <strong>Agodi, Ibadan</strong>
-          <span>Detached, terraces &amp; flats from ₦90M →</span>
+          <span>Detached, terraces &amp; flats from <b class="amt">₦90M</b> →</span>
         </a>
         <a class="hero-tag hero-tag--dim" href="/estates/ojo-lagos/">
           <small>Pictured</small>
@@ -301,9 +301,9 @@ const jsonLd = [
   .stat strong { display: block; font-family: var(--display); font-stretch: 120%; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; color: var(--red); }
   .stat span { color: var(--slate); font-size: 0.9rem; }
 
-  .marquee { overflow: hidden; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-block: 1px solid var(--line); padding-block: 1.1rem; }
+  .marquee { overflow: hidden; background: #3a3e45; border-block: 1px solid #2c3036; padding-block: 1.1rem; }
   .track { display: flex; gap: 3rem; width: max-content; animation: scroll 60s linear infinite; }
-  .track span { font-family: var(--display); font-stretch: 115%; font-size: 1.1rem; font-weight: 600; color: var(--slate); white-space: nowrap; display: inline-flex; align-items: center; gap: 3rem; }
+  .track span { font-family: var(--display); font-stretch: 115%; font-size: 1.1rem; font-weight: 600; color: #e6e7ea; white-space: nowrap; display: inline-flex; align-items: center; gap: 3rem; }
   .track span::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   @keyframes scroll { to { transform: translateX(-50%); } }
 

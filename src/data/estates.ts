@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type Region = 'Abuja' | 'Lagos' | 'South West' | 'South East' | 'South South' | 'North & Regional';
+export type Region = 'Abuja' | 'Lagos' | 'South West' | 'South East' | 'South South' | 'North';
 
 export interface EstateForm {
   label: string;
@@ -188,7 +188,7 @@ export const estates: Estate[] = [
     location: 'Kano',
     city: 'Kano',
     state: 'Kano',
-    region: 'North & Regional',
+    region: 'North',
     status: 'Units for sale',
     summary: 'Detached duplexes, terrace duplexes and flats behind a gated entrance in Kano.',
     description:
@@ -204,16 +204,16 @@ export const estates: Estate[] = [
     forms: [],
   },
   {
-    slug: 'kaduna-smart-residence',
-    name: 'NAWL/G Smart Residence, Kaduna',
-    location: 'Alkali & Kanta, Kaduna',
+    slug: 'kaduna-alkali',
+    name: 'NAWL/G Smart Residence, Alkali',
+    location: 'Alkali, Kaduna',
     city: 'Kaduna',
     state: 'Kaduna',
-    region: 'North & Regional',
+    region: 'North',
     status: 'Units for sale',
-    summary: 'Fully detached and terrace duplexes at two Kaduna sites, Alkali and Kanta.',
+    summary: 'Fully detached and terrace duplexes at the Alkali site in Kaduna.',
     description:
-      'NAWL/G Smart Residence Kaduna is spread across two sites, Alkali and Kanta, and is designed to accommodate 4-bedroom fully detached duplexes and 4-bedroom terrace duplexes. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+      'NAWL/G Smart Residence Alkali is one of two NAWL/G Smart Residence estates in Kaduna (with Kanta). It is designed to accommodate 4-bedroom fully detached duplexes and 4-bedroom terrace duplexes. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
     pricing: '4-bed detached ₦180M · 4-bed terrace ₦150M',
     units: ['4-bedroom fully detached duplex', '4-bedroom terrace duplex'],
     priceLists: [
@@ -224,17 +224,53 @@ export const estates: Estate[] = [
     forms: [],
   },
   {
-    slug: 'regional-estates',
-    name: 'NAWL/G Regional Schemes',
-    location: 'Onitsha · Gombe',
+    slug: 'kaduna-kanta',
+    name: 'NAWL/G Smart Residence, Kanta',
+    location: 'Kanta, Kaduna',
+    city: 'Kaduna',
+    state: 'Kaduna',
+    region: 'North',
+    status: 'Units for sale',
+    summary: 'Fully detached and terrace duplexes at the Kanta site in Kaduna.',
+    description:
+      'NAWL/G Smart Residence Kanta is one of two NAWL/G Smart Residence estates in Kaduna (with Alkali). It is designed to accommodate 4-bedroom fully detached duplexes and 4-bedroom terrace duplexes. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: '4-bed detached ₦180M · 4-bed terrace ₦150M',
+    units: ['4-bedroom fully detached duplex', '4-bedroom terrace duplex'],
+    priceLists: [
+      { title: 'House prices', rows: [['4-bedroom fully detached duplex', '₦180,000,000'], ['4-bedroom terrace duplex', '₦150,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Roads', 'Power', 'Security'],
+    forms: [],
+  },
+  {
+    slug: 'onitsha',
+    name: 'NAWL/G Housing Estate, Onitsha',
+    location: 'Onitsha, Anambra',
+    city: 'Onitsha',
+    state: 'Anambra',
+    region: 'South East',
+    status: 'Mass housing scheme',
+    summary: 'A NAWL/G mass housing scheme in the commercial city of Onitsha.',
+    description:
+      'A NAWL/G mass housing scheme in Onitsha, extending home ownership for personnel and the public to Anambra State. Contact the estates desk for available units and prices.',
+    pricing: 'Details on request',
+    amenities: ['Roads'],
+    forms: [],
+  },
+  {
+    slug: 'gombe',
+    name: 'NAWL/G Estate, Gombe',
+    location: 'Gombe',
     city: 'Gombe',
     state: 'Gombe',
-    region: 'North & Regional',
+    region: 'North',
     status: 'Plots available',
-    summary: 'Regional mass housing and serviced plot schemes in Onitsha and Gombe.',
+    summary: 'Serviced residential plots in Gombe.',
     description:
-      'Regional mass housing and serviced plot schemes in Onitsha and Gombe, extending NAWL/G home ownership to personnel and the public beyond the major cities.',
-    pricing: 'Gombe plots from ₦3.5M',
+      'A NAWL/G serviced plot scheme in Gombe, giving personnel and the general public an affordable route to building their own home in the North East.',
+    pricing: 'Plots from ₦3.5M',
+    units: ['Serviced residential plot'],
     amenities: ['Roads'],
     forms: [
       { label: 'Gombe application form', file: '/forms/nawlg-form-gombe-general-public.pdf', audience: 'General Public', fee: '₦70,000' },
@@ -341,8 +377,23 @@ export function estateTypes(e: Estate): string[] {
   return out;
 }
 
+/** Bedroom counts an estate offers (from its unit names), for the listing filter. */
+export function estateBeds(e: Estate): number[] {
+  const text = (e.units ?? []).join(' ') + ' ' + e.summary;
+  return [...new Set([...text.matchAll(/(\d)[- ]?(?:bed|bedroom)/gi)].map((m) => +m[1]))].sort();
+}
+
+/** Lowest listed price in millions of naira (houses or plots), or null when prices are on request. */
+export function estateMinPrice(e: Estate): number | null {
+  const nums: number[] = [];
+  for (const pl of e.priceLists ?? []) for (const [, v] of pl.rows) nums.push(+v.replace(/[^\d]/g, '') / 1e6);
+  for (const m of (e.pricing ?? '').matchAll(/₦([\d.]+)\s?M/g)) nums.push(+m[1]);
+  const n = nums.filter((x) => x > 0);
+  return n.length ? Math.min(...n) : null;
+}
+
 export function formExists(file: string): boolean {
   return fs.existsSync(path.join(process.cwd(), 'public', file));
 }
 
-export const regions: Region[] = ['Abuja', 'Lagos', 'South West', 'South East', 'South South', 'North & Regional'];
+export const regions: Region[] = ['Abuja', 'Lagos', 'South West', 'South East', 'South South', 'North'];

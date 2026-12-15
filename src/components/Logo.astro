@@ -4,15 +4,15 @@ import path from 'node:path';
 const hasLogo = fs.existsSync(path.join(process.cwd(), 'public/images/logo.svg'));
 ---
 <a href="/" class="logo" aria-label="NAWL/G home">
-  {hasLogo ? <img src="/images/logo.svg" alt="" width="64" height="64" /> : <span class="mark" aria-hidden="true">N</span>}
+  {hasLogo ? <img src="/images/logo.svg" alt="" width="84" height="84" /> : <span class="mark" aria-hidden="true">N</span>}
   <span class="txt"><strong>NAWL/G</strong><small>Army Cares</small></span>
 </a>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; }
-  .logo img { width: 64px; height: 64px; object-fit: contain; }
-  @media (max-width: 700px) { .logo img { width: 54px; height: 54px; } }
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .logo img { width: 84px; height: 84px; object-fit: contain; }
+  @media (max-width: 700px) { .logo img { width: 68px; height: 68px; } }
   .mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--red); color: #fff; font-family: var(--display); font-weight: 800; }
   .txt { display: grid; line-height: 1.1; }
-  strong { font-family: var(--display); font-stretch: 115%; font-size: 1.5rem; letter-spacing: -0.01em; }
-  small { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+  strong { font-family: var(--display); font-stretch: 115%; font-size: 1.15rem; letter-spacing: -0.01em; }
+  small { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); font-weight: 600; }
 </style>
