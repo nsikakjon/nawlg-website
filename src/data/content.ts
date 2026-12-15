@@ -1,37 +1,117 @@
 export const stats = [
-  { value: '10', label: 'Estates nationwide' },
-  { value: '4', label: 'Business sectors' },
-  { value: '7', label: 'Command Guest Houses' },
-  { value: '1', label: 'Mission: personnel welfare' },
+  { value: '2010', label: 'Established' },
+  { value: '13', label: 'Estates & schemes nationwide' },
+  { value: '5', label: 'Operating businesses' },
+  { value: '106', label: 'Army hospitals supplied by NADMACO' },
 ];
 
 export const pillars = [
-  { title: 'Mission', text: 'To provide sustainable welfare solutions for Nigerian Army personnel through profitable, well-governed commercial enterprises.' },
-  { title: 'Vision', text: 'To be the foremost military welfare conglomerate in Africa, setting the standard for enterprise and care.' },
-  { title: 'Core values', text: 'Integrity, discipline, excellence, accountability and service to personnel and nation.' },
+  { title: 'Mission', text: 'To support the Chief of Army Staff’s vision by mobilising Army resources to create and sustain an innovation-oriented, profitable enterprise.' },
+  { title: 'Vision', text: 'To use Army resources to complement government efforts in providing affordable, quality welfare services for personnel and their families.' },
+  { title: 'Guiding principle', text: 'Our clients’ welfare and interest come first, delivered with integrity, dynamism and fidelity.' },
 ];
 
-export const subsidiaries = [
+export const history = [
+  { year: '2008', text: 'Army Welfare Holdings Limited is set up to coordinate the Nigerian Army’s welfare ventures.' },
+  { year: '2010', text: 'NAWL/G is established as its successor, taking over the NA Post Exchange, the drugs manufacturing unit, NA Properties, the Welfare Insurance Scheme and the post-service housing and savings companies.' },
+  { year: 'Today', text: 'NAWL/G is mandated to run business ventures on behalf of the Nigerian Army to grow its welfare portfolio, in housing, pharmaceuticals, printing, gas and hospitality.' },
+];
+
+export const structure = [
+  'Group Managing Director, who chairs the boards of all subsidiaries',
+  'Executive Director, Operations',
+  'Executive Director, Finance & Administration',
+  'Executive Director, Project Development & Standards',
+  'Executive Director, Corporate Affairs',
+  'Group Company Secretary',
+];
+
+export interface Business {
+  slug: string;
+  title: string;
+  short: string;
+  text: string;
+  offers: string[];
+  body: string[];
+  facts?: { value: string; label: string }[];
+  list?: { title: string; items: string[] };
+  image?: string;
+  href?: string;
+}
+
+export const subsidiaries: Business[] = [
   {
+    slug: 'real-estate',
     title: 'Real Estate & Housing',
-    text: 'Secure, well-planned estates nationwide, with outright and flexible payment plans for serving personnel, veterans and the general public.',
-    offers: ['Mass housing schemes nationwide', 'Flexible payment plans', 'Secure gated communities'],
+    short: 'Real estate',
+    text: 'Secure, well-planned estates nationwide for serving personnel, veterans and the general public, with outright and instalment payment plans.',
+    offers: ['Houses and serviced plots in 13 estates', 'Separate prices for Armed Forces members', 'Outright and instalment plans'],
+    body: [
+      'Housing is NAWL/G’s largest venture. Our estates give serving and retired personnel a realistic route to home ownership, and are open to the general public, which helps fund the welfare portfolio.',
+      'The pioneer schemes on Airport Road and at Idu in Abuja are complete and allottees have taken their plots. New estates are now selling in Ibadan, Enugu, Lagos, Owerri, Port Harcourt, Abakaliki, Kano and Kaduna, with houses delivered at semi-finished level, including all external finishes and external doors.',
+    ],
+    facts: [
+      { value: '13', label: 'Estates and schemes' },
+      { value: '₦70k', label: 'Form fee for Armed Forces members' },
+    ],
+    image: '/images/estates/ojo-lagos/thumb/01-5-bed-detached-duplex.jpg',
     href: '/estates/',
   },
   {
-    title: 'NADMACO / Pharmaceuticals',
-    text: 'Quality-assured pharmaceutical products and medical supplies for military and civilian healthcare facilities.',
-    offers: ['GMP-aligned manufacturing', 'Medical supply chain', 'Military & civilian distribution'],
+    slug: 'nadmaco-pharmaceuticals',
+    title: 'NADMACO Pharmaceuticals',
+    short: 'Pharmaceuticals',
+    text: 'The Nigerian Army Drugs Manufacturing Company makes quality-assured tablets, capsules and first aid kits for military and civilian healthcare.',
+    offers: ['18 product lines', '106 Army hospitals and facilities supplied', 'Contract manufacturing'],
+    body: [
+      'NADMACO, formerly the Nigerian Army Small Scale Drugs Manufacturing Unit in Lagos, was established in 1994 and began production in 1998 with four product lines: Nacemol, Naramin, Nabco and Navic. It now makes 18.',
+      'Starting capacity was 760 million tablets and 80 million capsules a year, and it has since grown about threefold. NADMACO has supplied 106 Nigerian Army hospitals and medical facilities under the NHIS, as well as SURE-P, the DSS clinic, the Nigeria Immigration Service and the Niger State Government. Since 2016 it has produced first aid kits for troops on Operation LAFIYA DOLE, and it takes on contract manufacturing for other companies.',
+    ],
+    facts: [
+      { value: '1994', label: 'Established' },
+      { value: '18', label: 'Product lines' },
+      { value: '3×', label: 'Original output capacity' },
+      { value: '106', label: 'Army hospitals supplied' },
+    ],
+    list: { title: 'Clients include', items: ['Nigerian Army hospitals (NHIS)', 'SURE-P', 'DSS clinic', 'Nigeria Immigration Service', 'Niger State Government'] },
   },
   {
+    slug: 'printing-press',
     title: 'NAWL/G Printing Press',
-    text: 'High-volume commercial print and secure documents with anti-counterfeit features for government and corporate clients.',
-    offers: ['Security & classified printing', 'Commercial publishing', 'Branding & packaging'],
+    short: 'Printing',
+    text: 'Commercial and secure printing and publishing for military, government and civilian clients.',
+    offers: ['Annual reports, books and journals', 'Corporate stationery and branding', 'Banners, billboards and souvenirs'],
+    body: [
+      'The NAWL/G Printing Press serves military and civilian clients with high-quality printing and publishing, from single business cards to large print runs of textbooks and magazines.',
+    ],
+    list: {
+      title: 'What we print',
+      items: ['Pamphlets', 'Letterheads', 'Business cards', 'Annual reports', 'Folders', 'Billboards', 'Invitation cards', 'Calendars', 'Banners', 'Flyers', 'Newsletters', 'Textbooks', 'Magazines', 'Journals', 'Brochures', 'Branded gifts and souvenirs'],
+    },
   },
   {
-    title: 'LPG Gas Plants & Guest Houses',
-    text: 'LPG plants promoting clean cooking energy, and Command Guest Houses offering secure accommodation across military formations.',
-    offers: ['LPG retail & bulk supply', 'Command Guest Houses', 'Event & conference spaces'],
+    slug: 'gas-plant',
+    title: 'NAWL/G Gas Plant',
+    short: 'Cooking gas',
+    text: 'Subsidised LPG (cooking gas) for service families and the general public from our Abuja plant.',
+    offers: ['Subsidised cooking gas', 'Retail and bulk supply', 'New outlets planned nationwide'],
+    body: [
+      'The NAWL/G Gas Plant in Abuja supplies cooking gas at subsidised prices to Army families and the general public, promoting safe, clean cooking energy.',
+      'More outlets are planned in Kaduna, Jaji, Lagos, Ogun, Enugu and Onitsha.',
+    ],
+    list: { title: 'Planned outlets', items: ['Kaduna', 'Jaji', 'Lagos', 'Ogun', 'Enugu', 'Onitsha'] },
+  },
+  {
+    slug: 'hospitality',
+    title: 'Command Guest Houses & Tarkwa Bay',
+    short: 'Hospitality',
+    text: 'Secure accommodation at Command Guest Houses in six cities, and the Tarkwa Bay beach resort in Lagos.',
+    offers: ['Command Guest Houses in 6 cities', 'Tarkwa Bay beach resort', 'Events and conferences'],
+    body: [
+      'NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, offering secure, comfortable rooms for officers, soldiers, families and civilian guests.',
+      'In Lagos, the Tarkwa Bay beach resort offers a weekend escape for service families and the public.',
+    ],
+    list: { title: 'Command Guest Houses', items: ['Abuja', 'Bauchi', 'Gusau', 'Lagos', 'Maiduguri', 'Yola'] },
   },
 ];
 
@@ -60,7 +140,8 @@ export const news = [
   },
   {
     tag: 'Welfare',
+    href: '/services/',
     title: 'NAWL/G scales subsidised LPG and Command Guest Houses',
-    text: 'Alongside its Abuja gas plant and NADMACO, NAWL/G runs Command Guest Houses in Abuja, Lagos, Bauchi, Gusau, Maiduguri, Yola and Tarkwa Bay Resort.',
+    text: 'Alongside its Abuja gas plant and NADMACO, NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, and the Tarkwa Bay beach resort.',
   },
 ];

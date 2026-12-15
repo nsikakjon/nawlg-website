@@ -1,11 +1,16 @@
 ---
 import Photo from './Photo.astro';
-import { type Estate, estateImages } from '../data/estates';
+import { type Estate, estateImages, estateTypes } from '../data/estates';
 interface Props { estate: Estate; index: number; }
 const { estate: e, index } = Astro.props;
 const imgs = estateImages(e.slug);
 ---
-<article class="card reveal" data-region={e.region}>
+<article
+  class="card reveal"
+  data-region={e.region}
+  data-types={estateTypes(e).join('|')}
+  data-search={[e.name, e.location, e.city, e.state, e.region, e.status, e.summary, ...(e.units ?? [])].join(' ').toLowerCase()}
+>
   <a href={`/estates/${e.slug}/`} class="media" aria-label={`View ${e.name}`}>
     <Photo src={imgs[0]?.src} thumb={imgs[0]?.thumb} alt={`${e.name}, ${e.location}`} label={e.location} />
     <span class="num">{String(index + 1).padStart(2, '0')}</span>

@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Headshot from '../../components/Headshot.astro';
+import { pillars, history, structure, subsidiaries } from '../../data/content';
+import { patron, management } from '../../data/team';
+---
+<Base
+  title="About NAWL/G: History, Mission and Leadership"
+  description="Established in 2010, Nigerian Army Welfare Limited by Guarantee runs housing, pharmaceutical, printing, gas and hospitality businesses on behalf of the Nigerian Army to grow its welfare portfolio."
+>
+  <section class="section intro">
+    <div class="wrap">
+      <span class="eyebrow">About NAWL/G</span>
+      <h1>The business arm of Army welfare.</h1>
+      <p>Nigerian Army Welfare Limited by Guarantee (NAWL/G) was established in 2010 to run business ventures on behalf of the Nigerian Army. Every venture, from mass housing to pharmaceuticals, exists to improve the lives of personnel, veterans and their families.</p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Our story</span><h2>From welfare holdings to a diversified group.</h2></div></div>
+      <ol class="timeline">
+        {history.map((h) => <li class="reveal"><strong>{h.year}</strong><p>{h.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <article class="pillar reveal"><span class="idx">0{i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">How we are organised</span>
+        <h2>One board, five businesses.</h2>
+        <p class="muted">NAWL/G operates under the patronage of the Chief of Army Staff. The Group Managing Director chairs the board of every subsidiary, supported by a team of executive directors.</p>
+        <ul class="struct">{structure.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="biz">
+        {subsidiaries.map((s) => <a href={`/services/${s.slug}/`}><small>{s.short}</small><strong>{s.title}</strong></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Leadership</span><h2>Guided by command. Driven by purpose.</h2></div></div>
+      <div class="team">
+        {[patron, ...management].map((m) => (
+          <article class="member reveal">
+            <Headshot person={m} />
+            <h3>{m.name}</h3>
+            <p>{m.role}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-top: clamp(3rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 15ch; margin: 1rem 0 1.25rem; font-weight: 700; }
+  .intro p { color: var(--slate); max-width: 60ch; font-size: 1.15rem; }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .timeline { grid-template-columns: repeat(3, 1fr); } }
+  .timeline li { border-top: 3px solid var(--red); padding-top: 1.25rem; }
+  .timeline strong { font-family: var(--display); font-stretch: 118%; font-size: 2.4rem; display: block; margin-bottom: 0.5rem; }
+  .timeline p { color: var(--slate); }
+  .pillars { display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+  .pillar { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+  .pillar .idx { color: var(--red); font-weight: 700; font-family: var(--display); }
+  .pillar h3 { font-size: 1.5rem; margin: 0.75rem 0; }
+  .pillar p { color: var(--slate); }
+  .split { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
+  .split h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.75rem 0 1rem; }
+  .muted { color: var(--slate); max-width: 52ch; }
+  .struct { list-style: none; padding: 0; margin: 1.75rem 0 0; border-top: 1px solid var(--line); }
+  .struct li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .struct li::before { content: '— '; color: var(--red); }
+  .biz { display: grid; gap: 0.75rem; align-content: start; }
+  .biz a { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .biz a:hover { border-color: var(--red); background: var(--white); }
+  .biz small { color: var(--red); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .biz strong { font-family: var(--display); font-stretch: 112%; font-size: 1.2rem; }
+  .team { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .member h3 { font-size: 1.05rem; margin-top: 1rem; }
+  .member p { color: var(--slate); font-size: 0.9rem; }
+</style>

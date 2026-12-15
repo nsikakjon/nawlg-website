@@ -85,10 +85,33 @@ const jsonLd = [
         {e.pricing && <div><dt>Pricing</dt><dd>{e.pricing}</dd></div>}
         {e.units && <div><dt>Unit types</dt><dd>{e.units.join(', ')}</dd></div>}
         <div><dt>Infrastructure</dt><dd>{e.amenities.join(' · ')}</dd></div>
+        {e.formFees && <div><dt>Form fees</dt><dd>{e.formFees}</dd></div>}
         {forms.map((f) => <div><dt>{f.label}</dt><dd>{[f.audience, f.fee && `Form fee ${f.fee}`].filter(Boolean).join(' · ') || 'Available'}</dd></div>)}
       </dl>
     </div>
   </section>
+
+  {e.priceLists && (
+    <section class="section section--mist" id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Price list</span>
+            <h2>Prices at a glance.</h2>
+          </div>
+          <p>Houses are sold at semi-finished level, with all external finishes and external doors in place. NAWL/G may review prices without prior notice.</p>
+        </div>
+        <div class="prices">
+          {e.priceLists.map((pl) => (
+            <table class="price-table">
+              <caption>{pl.title}</caption>
+              <tbody>{pl.rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+            </table>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {imgs.length > 1 && (
     <section class="section">
@@ -108,7 +131,7 @@ const jsonLd = [
   <section class="section section--mist">
     <div class="wrap">
       <SubscriptionForm estate={e} />
-      <p class="help">Questions? Call <a href={tel(site.phones[0])}>{site.phones[0]}</a> or email <a href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a>.</p>
+      <p class="help">Questions? Call {site.salesLines.slice(0, 2).map((p, i) => <>{i > 0 && ' or '}<a href={tel(p)}>{p}</a></>)}, or email <a href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a>.</p>
     </div>
   </section>
 
@@ -143,4 +166,11 @@ const jsonLd = [
   .others { display: grid; gap: 1.5rem; }
   @media (min-width: 760px) { .others { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .others { grid-template-columns: repeat(3, 1fr); } }
+  .prices { display: grid; gap: 1.25rem; }
+  @media (min-width: 820px) { .prices { grid-template-columns: repeat(2, 1fr); } }
+  .price-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .price-table caption { caption-side: top; text-align: left; padding: 1.1rem 1.25rem; background: var(--white); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--line); }
+  .price-table th, .price-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+  .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
+  .price-table td { text-align: right; font-family: var(--display); font-stretch: 112%; font-weight: 600; white-space: nowrap; }
 </style>

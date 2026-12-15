@@ -10,6 +10,11 @@ export interface EstateForm {
   fee?: string;
 }
 
+export interface PriceList {
+  title: string;
+  rows: [string, string][];
+}
+
 export interface Estate {
   slug: string;
   name: string;
@@ -22,6 +27,10 @@ export interface Estate {
   description: string;
   pricing?: string;
   units?: string[];
+  /** Price lists as printed on NAWL/G's estate banners. */
+  priceLists?: PriceList[];
+  /** Application form fees by subscriber group, from the estate banners. */
+  formFees?: string;
   amenities: string[];
   forms: EstateForm[];
   /** Lower numbers are pinned to the top of every listing. */
@@ -49,18 +58,22 @@ export const estates: Estate[] = [
   },
   {
     slug: 'enugu-phase-1',
-    name: 'NAWL/G Enugu Phase 1',
+    name: 'NAWL/G Smart Estate, Enugu Phase 1',
     location: 'Nze Street, Independence Layout, Enugu',
     city: 'Enugu',
     state: 'Enugu',
     region: 'South East',
     status: 'Units for sale',
-    summary: 'Luxury duplexes and apartments on Nze Street, Independence Layout.',
+    summary: 'Detached duplexes, terraces and flats on Nze Street, Independence Layout.',
     description:
-      'A modern smart-city development on Nze Street in Enugu’s prestigious Independence Layout, featuring luxury duplexes and apartments with residential blocks under construction.',
-    pricing: 'Duplexes ₦170M – ₦200M · Apartments ₦110M',
-    units: ['Luxury duplexes', 'Apartments'],
-    amenities: ['Roads', 'Power', 'Water', 'Gated security'],
+      'NAWL/G Smart Estate Enugu sits on Nze Street in Enugu’s prestigious Independence Layout. The estate is designed to accommodate 4-bedroom fully detached duplexes, 4-bedroom terrace duplexes and 3-bedroom blocks of flats behind a gated entrance, and residential blocks are already rising on site. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: '4-bed detached ₦215M · 4-bed terrace ₦185M · 3-bed flat ₦120M',
+    units: ['4-bedroom fully detached duplex', '4-bedroom terrace duplex', '3-bedroom block of flats'],
+    priceLists: [
+      { title: 'House prices', rows: [['4-bedroom fully detached duplex', '₦215,000,000'], ['4-bedroom terrace duplex', '₦185,000,000'], ['3-bedroom block of flats', '₦120,000,000']] },
+    ],
+    formFees: 'General public ₦100,000',
+    amenities: ['Gated entrance', 'Roads', 'Power', 'Water', 'Security'],
     forms: [{ label: 'Enugu application form', file: '/forms/nawlg-form-enugu.pdf', fee: '₦100,000' }],
     priority: 2,
   },
@@ -82,48 +95,49 @@ export const estates: Estate[] = [
   },
   {
     slug: 'ojo-lagos',
-    name: 'NAWL/G Housing Estate, Ojo',
+    name: 'NAWL/G Estate, Ojo',
     location: 'Ojo, Lagos',
     city: 'Lagos',
     state: 'Lagos',
     region: 'Lagos',
-    status: 'Infrastructure works ongoing',
-    summary: 'Modern duplexes and flats in an ongoing Lagos development.',
+    status: 'Units for sale',
+    summary: '5- and 4-bed duplexes, semi-detached homes, terraces and flats in Ojo, Lagos.',
     description:
-      'An ongoing residential development in Ojo, Lagos, offering modern duplexes and flats, with active engineering and infrastructure works on site.',
-    pricing: 'Duplexes & flats · ₦80M – ₦180M',
-    units: ['Duplexes', 'Flats'],
-    amenities: ['Roads', 'Power'],
+      'Estate Ojo-Lagos is a large master-planned community designed to accommodate 5- and 4-bedroom fully detached duplexes, 4-bedroom semi-detached duplexes, 4-bedroom terraces and 3-bedroom blocks of flats. Engineering and infrastructure works are ongoing. Members of the Armed Forces and the general public can subscribe, with separate price lists for each. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: 'From ₦80M (Armed Forces) · ₦105M (general public)',
+    units: ['5-bedroom fully detached duplex', '4-bedroom fully detached duplex', '4-bedroom semi-detached duplex', '4-bedroom terrace', '3-bedroom block of flats'],
+    priceLists: [
+      { title: 'Prices for Members of the Armed Forces', rows: [['5-bedroom fully detached duplex', '₦170,000,000'], ['4-bedroom fully detached duplex', '₦150,000,000'], ['4-bedroom semi-detached duplex', '₦120,000,000'], ['4-bedroom terrace', '₦100,000,000'], ['3-bedroom block of flats', '₦80,000,000']] },
+      { title: 'Prices for the General Public', rows: [['5-bedroom fully detached duplex', '₦200,000,000'], ['4-bedroom fully detached duplex', '₦185,000,000'], ['4-bedroom semi-detached duplex', '₦150,000,000'], ['4-bedroom terrace', '₦130,000,000'], ['3-bedroom block of flats', '₦105,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Master-planned layout', 'Roads', 'Power', 'Water', 'Security'],
     forms: [
-      {
-        label: 'Ojo application form',
-        file: '/forms/nawlg-form-ojo-armed-forces.pdf',
-        audience: 'Members of the Armed Forces',
-        fee: '₦70,000',
-      },
+      { label: 'Ojo application form', file: '/forms/nawlg-form-ojo-armed-forces.pdf', audience: 'Members of the Armed Forces', fee: '₦70,000' },
     ],
     priority: 4,
   },
   {
     slug: 'owerri-smartcity',
-    name: 'NAWL/G SmartCity, Owerri',
-    location: 'Obinze/Mgbirichi, Owerri',
+    name: 'NAWL/G SmartCity Owerri, Phase 2',
+    location: 'Obinze/Mgbirichi, Owerri–Port Harcourt Road',
     city: 'Owerri',
     state: 'Imo',
     region: 'South East',
-    status: 'Plot sales open',
-    summary: 'Serviced plots along the Owerri–Port Harcourt Road.',
+    status: 'Plots and houses for sale',
+    summary: 'Serviced plots and 5-bed to 2-bed homes on the Owerri–Port Harcourt Road.',
     description:
-      'A proposed smart city along the Owerri–Port Harcourt Road at Obinze/Mgbirichi for military and civilian subscribers. Serviced residential plots are now open for allocation.',
-    pricing: 'Serviced residential plots',
-    amenities: ['Roads', 'Power'],
+      'SmartCity Owerri Phase 2 is a planned community at Obinze/Mgbirichi along the Owerri–Port Harcourt Road. It is designed to accommodate 5-bedroom detached duplexes and triplexes, 4-bedroom semi-detached duplexes and terraces, and 3- and 2-bedroom blocks of flats. Serviced plots of 500, 750 and 1,000 m² are also available, with drainage and building works already under way.',
+    pricing: 'Plots from ₦20M (Armed Forces) · ₦25M (general public)',
+    units: ['500 m² plot', '750 m² plot', '1,000 m² plot', '5-bedroom detached duplex', '4-bedroom semi-detached duplex', '4-bedroom terrace', '3-bedroom block of flats', '2-bedroom block of flats'],
+    priceLists: [
+      { title: 'Plot prices for Members of the Armed Forces', rows: [['500 m² plot', '₦20,000,000'], ['750 m² plot', '₦30,000,000'], ['1,000 m² plot', '₦40,000,000']] },
+      { title: 'Plot prices for the General Public', rows: [['500 m² plot', '₦25,000,000'], ['750 m² plot', '₦35,000,000'], ['1,000 m² plot', '₦45,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Drainage', 'Roads', 'Power', 'Security'],
     forms: [
-      {
-        label: 'Owerri application form',
-        file: '/forms/nawlg-form-owerri-general-public.pdf',
-        audience: 'General Public',
-        fee: '₦100,000',
-      },
+      { label: 'Owerri application form', file: '/forms/nawlg-form-owerri-general-public.pdf', audience: 'General Public', fee: '₦100,000' },
     ],
     priority: 5,
   },
@@ -144,31 +158,86 @@ export const estates: Estate[] = [
     priority: 6,
   },
   {
-    slug: 'regional-estates',
-    name: 'NAWL/G Regional Estates',
-    location: 'Onitsha · Abakaliki · Kano · Gombe',
+    slug: 'abakaliki-ebonyi',
+    name: 'NAWL/G Housing Estate, Abakaliki',
+    location: 'Abakaliki, Ebonyi',
+    city: 'Abakaliki',
+    state: 'Ebonyi',
+    region: 'South East',
+    status: 'Plots and houses for sale',
+    summary: 'Detached, semi-detached and terrace duplexes, flats and serviced plots in Abakaliki.',
+    description:
+      'The NAWL/G Housing Estate in Abakaliki is designed to accommodate 4-bedroom fully detached duplexes, 4-bedroom semi-detached duplexes, 4-bedroom terraces and 3-bedroom blocks of flats, alongside serviced plots of 500, 750 and 1,000 m². Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: 'Houses from ₦60M · plots from ₦18M (Armed Forces)',
+    units: ['4-bedroom fully detached duplex', '4-bedroom semi-detached duplex', '4-bedroom terrace', '3-bedroom block of flats', '500 m² plot', '750 m² plot', '1,000 m² plot'],
+    priceLists: [
+      { title: 'House prices for Members of the Armed Forces', rows: [['4-bedroom fully detached duplex', '₦150,000,000'], ['4-bedroom semi-detached duplex', '₦130,000,000'], ['4-bedroom terrace', '₦90,000,000'], ['3-bedroom block of flats', '₦60,000,000']] },
+      { title: 'House prices for the General Public', rows: [['4-bedroom fully detached duplex', '₦160,000,000'], ['4-bedroom semi-detached duplex', '₦140,000,000'], ['4-bedroom terrace', '₦100,000,000'], ['3-bedroom block of flats', '₦70,000,000']] },
+      { title: 'Plot prices for Members of the Armed Forces', rows: [['500 m² plot', '₦18,000,000'], ['750 m² plot', '₦24,000,000'], ['1,000 m² plot', '₦30,000,000']] },
+      { title: 'Plot prices for the General Public', rows: [['500 m² plot', '₦23,000,000'], ['750 m² plot', '₦36,500,000'], ['1,000 m² plot', '₦46,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Roads', 'Power', 'Water', 'Security'],
+    forms: [
+      { label: 'Abakaliki application form', file: '/forms/nawlg-form-abakaliki-armed-forces.pdf', audience: 'Members of the Armed Forces', fee: '₦70,000' },
+    ],
+  },
+  {
+    slug: 'kano-luxury-estate',
+    name: 'NAWL/G Luxury Estate, Kano',
+    location: 'Kano',
     city: 'Kano',
     state: 'Kano',
     region: 'North & Regional',
-    status: 'Excavation underway in Kano',
-    summary: 'Regional mass housing and serviced plot schemes.',
+    status: 'Units for sale',
+    summary: 'Detached duplexes, terrace duplexes and flats behind a gated entrance in Kano.',
     description:
-      'Regional mass housing and serviced plot schemes across Onitsha, Abakaliki, Kano and Gombe, with excavation works underway in Kano.',
+      'NAWL/G Luxury Estate Kano is designed to accommodate 4-bedroom fully detached duplexes, 4-bedroom terrace duplexes and 3-bedroom blocks of flats behind a landscaped, gated entrance. Excavation and early works are under way. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: 'From ₦90M (Armed Forces) · ₦100M (general public)',
+    units: ['4-bedroom fully detached duplex', '4-bedroom terrace duplex', '3-bedroom block of flats'],
+    priceLists: [
+      { title: 'Prices for Members of the Armed Forces', rows: [['4-bedroom fully detached duplex', '₦160,000,000'], ['4-bedroom terrace duplex', '₦130,000,000'], ['3-bedroom block of flats', '₦90,000,000']] },
+      { title: 'Prices for the General Public', rows: [['4-bedroom fully detached duplex', '₦180,000,000'], ['4-bedroom terrace duplex', '₦150,000,000'], ['3-bedroom block of flats', '₦100,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Gated entrance', 'Roads', 'Power', 'Security'],
+    forms: [],
+  },
+  {
+    slug: 'kaduna-smart-residence',
+    name: 'NAWL/G Smart Residence, Kaduna',
+    location: 'Alkali & Kanta, Kaduna',
+    city: 'Kaduna',
+    state: 'Kaduna',
+    region: 'North & Regional',
+    status: 'Units for sale',
+    summary: 'Fully detached and terrace duplexes at two Kaduna sites, Alkali and Kanta.',
+    description:
+      'NAWL/G Smart Residence Kaduna is spread across two sites, Alkali and Kanta, and is designed to accommodate 4-bedroom fully detached duplexes and 4-bedroom terrace duplexes. Houses are sold at semi-finished level, with all external finishes and external doors in place.',
+    pricing: '4-bed detached ₦180M · 4-bed terrace ₦150M',
+    units: ['4-bedroom fully detached duplex', '4-bedroom terrace duplex'],
+    priceLists: [
+      { title: 'House prices', rows: [['4-bedroom fully detached duplex', '₦180,000,000'], ['4-bedroom terrace duplex', '₦150,000,000']] },
+    ],
+    formFees: 'Members of the Armed Forces ₦70,000 · General public ₦100,000',
+    amenities: ['Roads', 'Power', 'Security'],
+    forms: [],
+  },
+  {
+    slug: 'regional-estates',
+    name: 'NAWL/G Regional Schemes',
+    location: 'Onitsha · Gombe',
+    city: 'Gombe',
+    state: 'Gombe',
+    region: 'North & Regional',
+    status: 'Plots available',
+    summary: 'Regional mass housing and serviced plot schemes in Onitsha and Gombe.',
+    description:
+      'Regional mass housing and serviced plot schemes in Onitsha and Gombe, extending NAWL/G home ownership to personnel and the public beyond the major cities.',
     pricing: 'Gombe plots from ₦3.5M',
     amenities: ['Roads'],
     forms: [
-      {
-        label: 'Abakaliki application form',
-        file: '/forms/nawlg-form-abakaliki-armed-forces.pdf',
-        audience: 'Members of the Armed Forces',
-        fee: '₦70,000',
-      },
-      {
-        label: 'Gombe application form',
-        file: '/forms/nawlg-form-gombe-general-public.pdf',
-        audience: 'General Public',
-        fee: '₦70,000',
-      },
+      { label: 'Gombe application form', file: '/forms/nawlg-form-gombe-general-public.pdf', audience: 'General Public', fee: '₦70,000' },
     ],
   },
   {
@@ -256,6 +325,20 @@ export function estateImages(slug: string): EstateImage[] {
         caption: words.charAt(0).toUpperCase() + words.slice(1),
       };
     });
+}
+
+export const unitTypes = ['Detached duplex', 'Semi-detached duplex', 'Terrace', 'Flats', 'Plots'] as const;
+
+/** Broad unit types an estate offers, for the listing filter. */
+export function estateTypes(e: Estate): string[] {
+  const text = [...(e.units ?? []), e.summary, e.pricing ?? ''].join(' ').toLowerCase();
+  const out: string[] = [];
+  if (/fully detached|detached duplex|triplex/.test(text.replace(/semi-detached/g, ''))) out.push('Detached duplex');
+  if (/semi-detached/.test(text)) out.push('Semi-detached duplex');
+  if (/terrace/.test(text)) out.push('Terrace');
+  if (/flat|apartment/.test(text)) out.push('Flats');
+  if (/plot/.test(text)) out.push('Plots');
+  return out;
 }
 
 export function formExists(file: string): boolean {
