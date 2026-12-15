@@ -1,0 +1,20 @@
+---
+// An image (with an optional smaller thumbnail for srcset), or a neutral placeholder.
+interface Props { src?: string; thumb?: string; alt: string; label?: string; class?: string; eager?: boolean; sizes?: string; }
+const { src, thumb, alt, label, class: cls = '', eager = false, sizes = '(min-width: 900px) 33vw, 100vw' } = Astro.props;
+const srcset = src && thumb && thumb !== src ? `${thumb} 760w, ${src} 1800w` : undefined;
+---
+{src ? (
+  <img class={`photo ${cls}`} src={thumb ?? src} srcset={srcset} sizes={srcset ? sizes : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+) : (
+  <div class={`photo ph ${cls}`} role="img" aria-label={alt}>
+    <span>{label ?? 'Photos coming soon'}</span>
+  </div>
+)}
+<style>
+  .photo { width: 100%; height: 100%; object-fit: cover; }
+  .ph { display: grid; place-items: end start; padding: 1.25rem; background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgb(29 32 37 / 0.035) 18px 19px),
+    linear-gradient(160deg, var(--mist), #dfe1e4); }
+  .ph span { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+</style>

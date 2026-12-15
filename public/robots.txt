@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nawlg.army.mil.ng/sitemap-index.xml

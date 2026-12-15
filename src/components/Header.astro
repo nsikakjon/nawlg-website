@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  ['About', '/#about'],
+  ['Leadership', '/#leadership'],
+  ['Subsidiaries', '/#subsidiaries'],
+  ['Estates', '/estates/'],
+  ['How to buy', '/#how-to-buy'],
+  ['News', '/#news'],
+  ['Contact', '/#contact'],
+];
+---
+<header class="hdr">
+  <div class="wrap bar">
+    <Logo />
+    <nav aria-label="Main">
+      <ul id="nav-list">
+        {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--red btn--sm cta" href="/estates/">Subscribe to an estate</a>
+    <button class="burger" aria-controls="nav-list" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(246 246 244 / 0.85); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; height: 76px; }
+  nav { margin-left: auto; }
+  ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-size: 0.92rem; font-weight: 500; color: var(--slate); transition: color 0.2s; }
+  nav a:hover { color: var(--red); }
+  .burger { display: none; }
+  @media (max-width: 1080px) {
+    .cta { display: none; }
+    .burger { display: grid; gap: 6px; margin-left: auto; background: none; border: 0; padding: 0.6rem; cursor: pointer; }
+    .burger span { width: 24px; height: 2px; background: var(--ink); transition: transform 0.25s; }
+    nav { position: fixed; inset: 76px 0 auto 0; background: var(--white); border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform 0.3s; z-index: -1; }
+    nav ul { flex-direction: column; gap: 0; padding: 0.5rem 1.25rem 1.25rem; }
+    nav a { display: block; padding: 0.85rem 0; font-size: 1.1rem; color: var(--ink); border-bottom: 1px solid var(--mist); }
+    .hdr.open nav { transform: none; }
+    .hdr.open .burger span:first-child { transform: translateY(4px) rotate(45deg); }
+    .hdr.open .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  }
+</style>
+<script>
+  const hdr = document.querySelector('.hdr')!;
+  const btn = hdr.querySelector('.burger')!;
+  btn.addEventListener('click', () => {
+    const open = hdr.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  hdr.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => hdr.classList.remove('open')));
+</script>

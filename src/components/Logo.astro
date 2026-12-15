@@ -1,0 +1,17 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+const hasLogo = fs.existsSync(path.join(process.cwd(), 'public/images/logo.svg'));
+---
+<a href="/" class="logo" aria-label="NAWL/G home">
+  {hasLogo ? <img src="/images/logo.svg" alt="" width="44" height="44" /> : <span class="mark" aria-hidden="true">N</span>}
+  <span class="txt"><strong>NAWL/G</strong><small>Army Cares</small></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .logo img { width: 44px; height: 44px; object-fit: contain; }
+  .mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--red); color: #fff; font-family: var(--display); font-weight: 800; }
+  .txt { display: grid; line-height: 1.1; }
+  strong { font-family: var(--display); font-stretch: 115%; font-size: 1.15rem; letter-spacing: -0.01em; }
+  small { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+</style>

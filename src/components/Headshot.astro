@@ -1,0 +1,25 @@
+---
+// Portraits are pre-cropped (scripts/headshots.mjs) so every face shares the same eye line
+// and head height in a 4:5 frame. The bottom fades into the card so suits/uniforms align too.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Person } from '../data/team';
+interface Props { person: Person; }
+const { person: p } = Astro.props;
+const has = p.photo && fs.existsSync(path.join(process.cwd(), 'public', p.photo));
+const initials = p.name
+  .replace(/\(.*?\)/g, '')
+  .split(/\s+/)
+  .filter((w) => /^[A-Z][a-z]/.test(w) && !/^(Lt|Lieutenant|Gen|General|Maj|Major|Col|Colonel|Capt|Captain|Brig)$/.test(w))
+  .filter((_, i, a) => i === 0 || i === a.length - 1)
+  .map((w) => w[0])
+  .join('');
+---
+<div class="shot">
+  {has ? <img src={p.photo} alt={`Portrait of ${p.name}, ${p.role}`} width="640" height="800" loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials}</span>}
+</div>
+<style>
+  .shot { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(180deg, #e6e7ea, #d5d7db); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .shot span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-stretch: 120%; font-size: 3rem; font-weight: 700; color: #a3a7ae; }
+</style>

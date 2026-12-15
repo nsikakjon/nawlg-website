@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+import EstateCard from '../components/EstateCard.astro';
+import Headshot from '../components/Headshot.astro';
+import Photo from '../components/Photo.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site, tel } from '../data/site';
+import { sortedEstates, estateImages, estates } from '../data/estates';
+import { patron, management } from '../data/team';
+import { stats, pillars, subsidiaries, steps, news } from '../data/content';
+
+const featured = sortedEstates.filter((e) => e.priority).slice(0, 6);
+const heroImg = estateImages('agodi-ibadan')[0];
+const heroSide = estateImages('enugu-phase-1')[0];
+const progress = [
+  ...estateImages('enugu-phase-1').filter((i) => i.site).slice(0, 3).map((i) => ({ ...i, where: 'Enugu Phase 1' })),
+  ...estateImages('port-harcourt-gra').filter((i) => i.site).slice(0, 2).map((i) => ({ ...i, where: 'Port Harcourt GRA' })),
+  ...estateImages('owerri-smartcity').filter((i) => i.site).slice(0, 1).map((i) => ({ ...i, where: 'Owerri SmartCity' })),
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.legalName,
+    alternateName: site.name,
+    url: Astro.site?.href,
+  },
+];
+---
+<Base
+  title="Housing Estates & Welfare Enterprises of the Nigerian Army"
+  description="NAWL/G builds secure housing estates in Ibadan, Enugu, Lagos, Owerri, Port Harcourt and Abuja for serving personnel, veterans and the public, alongside pharmaceuticals, printing, LPG and guest houses."
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Nigerian Army Welfare Limited by Guarantee</span>
+        <h1>Building welfare.<br /><span class="red">Building homes.</span></h1>
+        <p class="lead">Sustainable commercial ventures in housing, healthcare, printing, clean energy and hospitality, built to secure the wellbeing of serving personnel, veterans and their families.</p>
+        <div class="ctas">
+          <a class="btn btn--red" href="/estates/">Explore our estates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="#subsidiaries">Our subsidiaries</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <figure class="hero-main">
+          <Photo src={heroImg?.src} thumb={heroImg?.thumb} alt="Street view of the NAWL/G Estate, Agodi, Ibadan" eager sizes="(min-width: 900px) 50vw, 100vw" />
+          <a class="hero-tag" href="/estates/agodi-ibadan/">
+            <small>Now selling</small>
+            <strong>Agodi, Ibadan</strong>
+            <span>Detached, terraces &amp; flats from ₦90M →</span>
+          </a>
+        </figure>
+        <figure class="hero-side">
+          <Photo src={heroSide?.src} thumb={heroSide?.thumb} alt="Apartments at NAWL/G Enugu Phase 1, Independence Layout" sizes="25vw" />
+        </figure>
+      </div>
+    </div>
+    <div class="wrap stats">
+      {stats.map((s) => (
+        <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => sortedEstates.map((e) => <span>{e.location}</span>))}
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section section--white" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">About NAWL/G</span>
+          <h2>Enterprise in service of those who serve.</h2>
+        </div>
+        <p>NAWL/G is the commercial welfare arm of the Nigerian Army. Every venture we run, from mass housing to pharmaceuticals, exists to improve the lives of personnel, veterans and their families.</p>
+      </div>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <article class="pillar reveal">
+            <span class="idx">0{i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section" id="leadership">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Leadership</span>
+          <h2>Guided by command. Driven by purpose.</h2>
+        </div>
+        <p>NAWL/G operates under the patronage of the Chief of Army Staff, with a management team accountable for every subsidiary and estate nationwide.</p>
+      </div>
+
+      <div class="patron reveal">
+        <div class="patron-photo"><Headshot person={patron} /></div>
+        <div class="patron-copy">
+          <span class="chip chip--red">Patron, NAWL/G</span>
+          <blockquote>“{patron.quote}”</blockquote>
+          <p class="who"><strong>{patron.name}</strong><span>Chief of Army Staff</span></p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">Management</h3>
+      <div class="team">
+        {management.map((m) => (
+          <article class="member reveal">
+            <Headshot person={m} />
+            <div class="member-body">
+              <span class="short">{m.short}</span>
+              <h4>{m.name}</h4>
+              <p>{m.role}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSIDIARIES -->
+  <section class="section section--white" id="subsidiaries">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Core subsidiaries</span>
+          <h2>A diversified portfolio serving soldiers and society.</h2>
+        </div>
+        <p>Four operating businesses generate sustainable returns that are reinvested in the welfare of Nigerian Army personnel.</p>
+      </div>
+      <div class="subs">
+        {subsidiaries.map((s, i) => (
+          <article class="sub reveal">
+            <span class="idx">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul>{s.offers.map((o) => <li>{o}</li>)}</ul>
+            <a href={s.href ?? '#contact'} class="more">{s.href ? 'See estates' : 'Contact this unit'} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTATES -->
+  <section class="section" id="estates">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Featured estates</span>
+          <h2>Homes for sale across Nigeria.</h2>
+        </div>
+        <p>Each estate has its own gallery, pricing and subscription form. Subscribe online or download the official application form.</p>
+      </div>
+      <div class="estates">
+        {featured.map((e, i) => <EstateCard estate={e} index={i} />)}
+      </div>
+      <div class="center"><a class="btn btn--ghost" href="/estates/">View all {estates.length} estates →</a></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  {progress.length > 0 && (
+    <section class="section section--white progress">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">On site</span>
+            <h2>Construction progress, as it happens.</h2>
+          </div>
+          <p>Recent photographs from our active sites. Follow live updates on Instagram <a href={site.instagram} target="_blank" rel="noopener">@nawl.g</a>.</p>
+        </div>
+        <div class="mosaic">
+          {progress.map((p) => (
+            <figure class="reveal">
+              <Photo src={p.src} thumb={p.thumb} alt={`${p.caption}, ${p.where}`} />
+              <figcaption>{p.where}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- HOW TO BUY -->
+  <section class="section" id="how-to-buy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">How to buy</span>
+          <h2>From inspection to keys in hand.</h2>
+        </div>
+        <p>A clear, accountable process for serving personnel, veterans and members of the public.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="reveal"><span class="idx">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section section--white" id="news">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">News &amp; media</span>
+          <h2>From the field and the boardroom.</h2>
+        </div>
+      </div>
+      <div class="news">
+        {news.map((n) => (
+          <article class="post reveal">
+            {n.image && <div class="post-img"><Photo src={n.image} alt={n.title} /></div>}
+            <div class="post-body">
+              <span class="chip">{n.tag}</span>
+              <h3>{n.href ? <a href={n.href}>{n.title}</a> : n.title}</h3>
+              <p>{n.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Let’s build welfare together.</h2>
+        <dl>
+          <dt>Head office</dt><dd>{site.address}</dd>
+          <dt>Phone</dt><dd>{site.phones.map((p) => <a href={tel(p)}>{p}</a>)}</dd>
+          <dt>Email</dt><dd>{site.emails.map((m) => <a href={`mailto:${m}`}>{m}</a>)}</dd>
+        </dl>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .red { color: var(--red); }
+  .hero { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 980px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 4rem; } }
+  h1 { font-size: clamp(2.9rem, 7.2vw, 6.25rem); line-height: 0.98; margin: 1.5rem 0; font-stretch: 118%; font-weight: 700; }
+  .lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--slate); max-width: 46ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero-media { display: grid; grid-template-columns: 1fr 0.42fr; gap: 1rem; align-items: end; }
+  .hero-media figure { margin: 0; position: relative; overflow: hidden; border-radius: 20px; background: var(--mist); }
+  .hero-main { aspect-ratio: 4 / 5; }
+  .hero-side { aspect-ratio: 3 / 4; margin-bottom: 3rem !important; }
+  @media (max-width: 700px) { .hero-media { grid-template-columns: 1fr; } .hero-side { display: none; } .hero-main { aspect-ratio: 4 / 3.6; } .patron-photo { max-width: 240px; } }
+  .hero-tag { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; display: grid; gap: 0.15rem; padding: 1rem 1.15rem; border-radius: 14px; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(10px); text-decoration: none; box-shadow: var(--shadow); max-width: 320px; }
+  .hero-tag small { color: var(--red); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .hero-tag strong { font-family: var(--display); font-stretch: 112%; font-size: 1.35rem; }
+  .hero-tag span { font-size: 0.85rem; color: var(--slate); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(3rem, 6vw, 5rem); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+  @media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding: 1.75rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat strong { display: block; font-family: var(--display); font-stretch: 120%; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; color: var(--red); }
+  .stat span { color: var(--slate); font-size: 0.9rem; }
+
+  .marquee { overflow: hidden; background: var(--white); border-block: 1px solid var(--line); padding-block: 1.1rem; }
+  .track { display: flex; gap: 3rem; width: max-content; animation: scroll 60s linear infinite; }
+  .track span { font-family: var(--display); font-stretch: 115%; font-size: 1.1rem; font-weight: 600; color: var(--slate); white-space: nowrap; display: inline-flex; align-items: center; gap: 3rem; }
+  .track span::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .pillars { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (min-width: 800px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+  .pillar { background: var(--white); padding: 2.25rem 2rem; }
+  .idx { font-family: var(--display); font-weight: 700; color: var(--red); font-size: 0.9rem; }
+  .pillar h3 { font-size: 1.6rem; margin: 1.25rem 0 0.75rem; }
+  .pillar p { color: var(--slate); }
+
+  .patron { display: grid; gap: 2rem; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+  @media (min-width: 800px) { .patron { grid-template-columns: 280px 1fr; gap: 3.5rem; } }
+  .patron-photo :global(.shot) { border-radius: var(--radius); }
+  blockquote { margin: 1.25rem 0 1.75rem; font-family: var(--display); font-stretch: 105%; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+  .who { display: grid; }
+  .who span { color: var(--slate); font-size: 0.9rem; }
+  .sub-h { font-family: var(--body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gray); font-weight: 600; margin: 3.5rem 0 1.25rem; }
+  .team { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 960px) { .team { grid-template-columns: repeat(4, 1fr); } }
+  .member { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .member-body { padding: 0.25rem 1.25rem 1.5rem; margin-top: -1.5rem; position: relative; }
+  .short { display: inline-block; background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 6px; }
+  .member h4 { font-size: 1.15rem; margin: 0.75rem 0 0.3rem; }
+  .member p { color: var(--slate); font-size: 0.9rem; }
+
+  .subs { display: grid; gap: 1.25rem; }
+  @media (min-width: 700px) { .subs { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .subs { grid-template-columns: repeat(4, 1fr); } }
+  .sub { display: flex; flex-direction: column; gap: 0.9rem; padding: 2rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: border-color 0.25s, background 0.25s, transform 0.25s; }
+  .sub:hover { border-color: var(--red); background: var(--white); transform: translateY(-3px); }
+  .sub h3 { font-size: 1.4rem; }
+  .sub p { color: var(--slate); font-size: 0.95rem; }
+  .sub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.88rem; }
+  .sub li::before { content: '— '; color: var(--red); }
+  .more { margin-top: auto; color: var(--red); font-weight: 600; text-decoration: none; font-size: 0.9rem; padding-top: 0.5rem; }
+
+  .estates { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .center { display: flex; justify-content: center; margin-top: 3rem; }
+
+  .mosaic { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; } .mosaic figure:nth-child(1) { grid-column: span 2; grid-row: span 2; } .mosaic figure:nth-child(4) { grid-column: span 2; } }
+  .mosaic figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--mist); min-height: 180px; }
+  .mosaic figcaption { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgb(255 255 255 / 0.92); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.78rem; font-weight: 600; }
+  .progress a { color: var(--red); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+  .steps li { background: var(--white); padding: 2rem 1.5rem; }
+  .steps h3 { font-size: 1.25rem; margin: 2.5rem 0 0.6rem; }
+  .steps p { color: var(--slate); font-size: 0.92rem; }
+
+  .news { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .news { grid-template-columns: repeat(3, 1fr); } }
+  .post { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+  .post-img { aspect-ratio: 16 / 10; background: var(--mist); }
+  .post-body { padding: 1.5rem; display: grid; gap: 0.75rem; }
+  .post h3 { font-size: 1.3rem; }
+  .post h3 a { text-decoration: none; }
+  .post h3 a:hover { color: var(--red); }
+  .post p { color: var(--slate); font-size: 0.93rem; }
+
+  .contact-grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
+  .contact h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); margin: 1rem 0 2rem; }
+  dl { display: grid; gap: 0.35rem 0; margin: 0; }
+  dt { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); font-weight: 600; margin-top: 1.25rem; }
+  dd { margin: 0; display: grid; gap: 0.2rem; font-size: 1.05rem; }
+  dd a { text-decoration: none; }
+  dd a:hover { color: var(--red); }
+</style>

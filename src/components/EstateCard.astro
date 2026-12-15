@@ -1,0 +1,45 @@
+---
+import Photo from './Photo.astro';
+import { type Estate, estateImages } from '../data/estates';
+interface Props { estate: Estate; index: number; }
+const { estate: e, index } = Astro.props;
+const imgs = estateImages(e.slug);
+---
+<article class="card reveal" data-region={e.region}>
+  <a href={`/estates/${e.slug}/`} class="media" aria-label={`View ${e.name}`}>
+    <Photo src={imgs[0]?.src} thumb={imgs[0]?.thumb} alt={`${e.name}, ${e.location}`} label={e.location} />
+    <span class="num">{String(index + 1).padStart(2, '0')}</span>
+    {imgs.length > 1 && <span class="count">{imgs.length} photos</span>}
+  </a>
+  <div class="body">
+    <div class="meta">
+      <span class="chip chip--red">{e.status}</span>
+      <span class="loc">{e.location}</span>
+    </div>
+    <h3><a href={`/estates/${e.slug}/`}>{e.name}</a></h3>
+    <p>{e.summary}</p>
+    {e.pricing && <p class="price">{e.pricing}</p>}
+    <div class="actions">
+      <a class="btn btn--red btn--sm" href={`/estates/${e.slug}/#subscribe`}>Subscribe</a>
+      <a class="btn btn--ghost btn--sm" href={`/estates/${e.slug}/`}>View estate</a>
+    </div>
+  </div>
+</article>
+<style>
+  .card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mist); }
+  .media :global(.photo) { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card:hover .media :global(.photo) { transform: scale(1.05); }
+  .num { position: absolute; top: 1rem; left: 1rem; background: var(--white); border-radius: 999px; padding: 0.25rem 0.65rem; font-family: var(--display); font-weight: 700; font-size: 0.8rem; }
+  .count { position: absolute; bottom: 1rem; right: 1rem; background: rgb(29 32 37 / 0.7); color: #fff; border-radius: 999px; padding: 0.25rem 0.7rem; font-size: 0.75rem; }
+  .body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .loc { font-size: 0.82rem; color: var(--gray); }
+  h3 { font-size: 1.45rem; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--red); }
+  p { color: var(--slate); font-size: 0.95rem; }
+  .price { color: var(--ink); font-weight: 600; font-size: 0.88rem; }
+  .actions { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
+</style>

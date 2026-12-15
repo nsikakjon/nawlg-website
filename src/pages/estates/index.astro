@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import EstateCard from '../../components/EstateCard.astro';
+import { sortedEstates, regions } from '../../data/estates';
+
+const used = regions.filter((r) => sortedEstates.some((e) => e.region === r));
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'NAWL/G housing estates',
+  itemListElement: sortedEstates.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, url: new URL(`/estates/${e.slug}/`, Astro.site).href })),
+}];
+---
+<Base
+  title="Housing Estates for Sale in Ibadan, Enugu, Lagos, Owerri, Port Harcourt & Abuja"
+  description="Browse NAWL/G housing estates across Nigeria: Agodi Ibadan, Enugu Phase 1 Independence Layout, Yaba and Ojo Lagos, Owerri SmartCity, Port Harcourt GRA and Abuja. Subscribe online to any estate."
+  jsonLd={jsonLd}
+>
+  <section class="section intro">
+    <div class="wrap">
+      <span class="eyebrow">Estates</span>
+      <h1>Secure, well-planned homes across Nigeria.</h1>
+      <p>Every NAWL/G estate is open to serving personnel, veterans and members of the public. Choose an estate to see its gallery, pricing and subscription form.</p>
+      <div class="filters" role="group" aria-label="Filter by region">
+        <button class="on" data-filter="all">All</button>
+        {used.map((r) => <button data-filter={r}>{r}</button>)}
+      </div>
+      <div class="grid">
+        {sortedEstates.map((e, i) => <EstateCard estate={e} index={i} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-top: clamp(3rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 16ch; margin: 1rem 0 1.25rem; font-weight: 700; }
+  .intro > .wrap > p { color: var(--slate); max-width: 56ch; font-size: 1.1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 2rem; }
+  .filters button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  :global(.card[hidden]) { display: none; }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.grid .card').forEach((c) => {
+      c.hidden = b.dataset.filter !== 'all' && c.dataset.region !== b.dataset.filter;
+    });
+  }));
+</script>
