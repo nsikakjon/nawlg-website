@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import EstateCard from '../components/EstateCard.astro';
 import Headshot from '../components/Headshot.astro';
 import Photo from '../components/Photo.astro';
+import BizMedia from '../components/BizMedia.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site, tel } from '../data/site';
 import { sortedEstates, estateImages, estates } from '../data/estates';
 import { patron, management } from '../data/team';
 import { stats, pillars, subsidiaries, steps, news } from '../data/content';
 
-const featured = sortedEstates.filter((e) => e.priority).slice(0, 6);
+const featured = sortedEstates.slice(0, 9);
 const progress = [
   ...estateImages('enugu-phase-1').filter((i) => i.site).slice(0, 3).map((i) => ({ ...i, where: 'Enugu Phase 1' })),
   ...estateImages('port-harcourt-gra').filter((i) => i.site).slice(0, 2).map((i) => ({ ...i, where: 'Port Harcourt GRA' })),
@@ -60,11 +61,6 @@ const jsonLd = [
         </a>
       </div>
     </div>
-    <div class="wrap stats">
-      {stats.map((s) => (
-        <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
-      ))}
-    </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -73,8 +69,110 @@ const jsonLd = [
     </div>
   </div>
 
+  <!-- ESTATES -->
+  <section class="section" id="estates">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Featured estates</span>
+          <h2>Homes for sale across Nigeria.</h2>
+        </div>
+        <p>Each estate has its own gallery, pricing and subscription form. Subscribe online or download the official application form.</p>
+      </div>
+      <div class="estates">
+        {featured.map((e, i) => <EstateCard estate={e} index={i} />)}
+      </div>
+      <div class="center"><a class="btn btn--ghost" href="/estates/">View all {estates.length} estates →</a></div>
+    </div>
+  </section>
+
+  
+
+  <!-- PROGRESS -->
+  {progress.length > 0 && (
+    <section class="section section--white progress">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">On site</span>
+            <h2>Construction progress, as it happens.</h2>
+          </div>
+          <p>Recent photographs from our active sites. Follow live updates on Instagram <a href={site.instagram} target="_blank" rel="noopener">@nawl.g</a>.</p>
+        </div>
+        <div class="mosaic">
+          {progress.map((p) => (
+            <figure class="reveal">
+              <Photo src={p.src} thumb={p.thumb} alt={`${p.caption}, ${p.where}`} />
+              <figcaption>{p.where}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  
+
+  <!-- SUBSIDIARIES -->
+  <section class="section" id="subsidiaries">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Core subsidiaries</span>
+          <h2>A diversified portfolio serving soldiers and society.</h2>
+        </div>
+        <p>Five businesses, one purpose: every return is reinvested in the welfare of Nigerian Army personnel.</p>
+      </div>
+      <div class="subs">
+        {subsidiaries.map((s, i) => (
+          <article class="sub reveal">
+            <a href={`/services/${s.slug}/`} tabindex="-1" aria-hidden="true"><BizMedia biz={s} /></a>
+            <span class="idx">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul>{s.offers.map((o) => <li>{o}</li>)}</ul>
+            <a href={`/services/${s.slug}/`} class="more">Learn more →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- NEWS -->
+  <section class="section section--white" id="news">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">News &amp; media</span>
+          <h2>From the field and the boardroom.</h2>
+        </div>
+      </div>
+      <div class="news">
+        {news.map((n) => (
+          <article class="post reveal">
+            {n.image && <div class="post-img"><Photo src={n.image} alt={n.title} /></div>}
+            <div class="post-body">
+              <span class="chip">{n.tag}</span>
+              <h3>{n.href ? <a href={n.href}>{n.title}</a> : n.title}</h3>
+              <p>{n.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  
+
   <!-- ABOUT -->
-  <section class="section section--white" id="about">
+  <section class="section" id="about">
+    <div class="wrap stats reveal">
+      {stats.map((s) => (
+        <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <div>
@@ -95,8 +193,10 @@ const jsonLd = [
     </div>
   </section>
 
+  
+
   <!-- LEADERSHIP -->
-  <section class="section" id="leadership">
+  <section class="section section--white" id="leadership">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
@@ -131,69 +231,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- SUBSIDIARIES -->
-  <section class="section section--white" id="subsidiaries">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="eyebrow">Core subsidiaries</span>
-          <h2>A diversified portfolio serving soldiers and society.</h2>
-        </div>
-        <p>Five operating businesses earn sustainable returns that are reinvested in the welfare of Nigerian Army personnel. Established in 2010, NAWL/G does far more than build homes.</p>
-      </div>
-      <div class="subs">
-        {subsidiaries.map((s, i) => (
-          <article class="sub reveal">
-            <span class="idx">0{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-            <ul>{s.offers.map((o) => <li>{o}</li>)}</ul>
-            <a href={`/services/${s.slug}/`} class="more">Learn more →</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ESTATES -->
-  <section class="section" id="estates">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="eyebrow">Featured estates</span>
-          <h2>Homes for sale across Nigeria.</h2>
-        </div>
-        <p>Each estate has its own gallery, pricing and subscription form. Subscribe online or download the official application form.</p>
-      </div>
-      <div class="estates">
-        {featured.map((e, i) => <EstateCard estate={e} index={i} />)}
-      </div>
-      <div class="center"><a class="btn btn--ghost" href="/estates/">View all {estates.length} estates →</a></div>
-    </div>
-  </section>
-
-  <!-- PROGRESS -->
-  {progress.length > 0 && (
-    <section class="section section--white progress">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">On site</span>
-            <h2>Construction progress, as it happens.</h2>
-          </div>
-          <p>Recent photographs from our active sites. Follow live updates on Instagram <a href={site.instagram} target="_blank" rel="noopener">@nawl.g</a>.</p>
-        </div>
-        <div class="mosaic">
-          {progress.map((p) => (
-            <figure class="reveal">
-              <Photo src={p.src} thumb={p.thumb} alt={`${p.caption}, ${p.where}`} />
-              <figcaption>{p.where}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  
 
   <!-- HOW TO BUY -->
   <section class="section" id="how-to-buy">
@@ -213,32 +251,10 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- NEWS -->
-  <section class="section section--white" id="news">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="eyebrow">News &amp; media</span>
-          <h2>From the field and the boardroom.</h2>
-        </div>
-      </div>
-      <div class="news">
-        {news.map((n) => (
-          <article class="post reveal">
-            {n.image && <div class="post-img"><Photo src={n.image} alt={n.title} /></div>}
-            <div class="post-body">
-              <span class="chip">{n.tag}</span>
-              <h3>{n.href ? <a href={n.href}>{n.title}</a> : n.title}</h3>
-              <p>{n.text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  
 
   <!-- CONTACT -->
-  <section class="section contact" id="contact">
+  <section class="section section--white contact" id="contact">
     <div class="wrap contact-grid">
       <div class="reveal">
         <span class="eyebrow">Contact</span>
@@ -252,6 +268,7 @@ const jsonLd = [
       <ContactForm />
     </div>
   </section>
+
 </Base>
 
 <style>
@@ -264,7 +281,7 @@ const jsonLd = [
     background:
       linear-gradient(90deg, rgb(246 246 244 / 0.97) 0%, rgb(246 246 244 / 0.9) 34%, rgb(246 246 244 / 0.35) 62%, rgb(246 246 244 / 0.05) 100%),
       linear-gradient(180deg, rgb(246 246 244 / 0) 55%, rgb(246 246 244 / 0.95) 100%); }
-  @media (max-width: 760px) { .hero::before { background: linear-gradient(180deg, rgb(246 246 244 / 0.92) 0%, rgb(246 246 244 / 0.82) 55%, rgb(246 246 244 / 0.97) 100%); } }
+  @media (max-width: 760px) { .hero::before { background: linear-gradient(180deg, rgb(246 246 244 / 0.95) 0%, rgb(246 246 244 / 0.9) 48%, rgb(246 246 244 / 0) 72%); } .hero-tag--dim { display: none !important; } .lead { font-size: 1rem; } .hero-grid { min-height: 0; gap: 9rem; } }
   .hero-grid { display: grid; gap: 2.5rem; align-items: end; min-height: min(68vh, 640px); }
   @media (min-width: 980px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 4rem; } }
   .hero-cards { display: grid; gap: 0.75rem; justify-items: end; align-self: end; }
@@ -278,7 +295,7 @@ const jsonLd = [
   .hero-tag small { color: var(--red); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; }
   .hero-tag strong { font-family: var(--display); font-stretch: 112%; font-size: 1.35rem; }
   .hero-tag span { font-size: 0.85rem; color: var(--slate); }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(3rem, 6vw, 5rem); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-bottom: clamp(3rem, 6vw, 5rem); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); }
   @media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } }
   .stat { padding: 1.75rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .stat strong { display: block; font-family: var(--display); font-stretch: 120%; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; color: var(--red); }
@@ -315,8 +332,9 @@ const jsonLd = [
   .subs { display: grid; gap: 1.25rem; }
   @media (min-width: 700px) { .subs { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .subs { grid-template-columns: repeat(6, 1fr); } .sub { grid-column: span 2; } .sub:nth-child(-n+2) { grid-column: span 3; } }
-  .sub { display: flex; flex-direction: column; gap: 0.9rem; padding: 2rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); transition: border-color 0.25s, background 0.25s, transform 0.25s; }
+  .sub { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.75rem 0.75rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); transition: border-color 0.25s, background 0.25s, transform 0.25s; }
   .sub:hover { border-color: var(--red); background: var(--white); transform: translateY(-3px); }
+  .sub > :not(a:first-child) { margin-inline: 1rem; }
   .sub h3 { font-size: 1.4rem; }
   .sub p { color: var(--slate); font-size: 0.95rem; }
   .sub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.88rem; }
