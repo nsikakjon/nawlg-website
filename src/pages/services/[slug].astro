@@ -3,11 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { subsidiaries } from '../../data/content';
 import { site, tel } from '../../data/site';
 import BizMedia from '../../components/BizMedia.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
   return subsidiaries.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
+const extra = fs.readdirSync(path.join(process.cwd(), 'public/images/services'))
+  .filter((f) => new RegExp(`^${s.slug}-\\d+\\.jpg$`).test(f)).sort().map((f) => `/images/services/${f}`);
 const others = subsidiaries.filter((o) => o.slug !== s.slug);
 const url = new URL(`/services/${s.slug}/`, Astro.site).href;
 const jsonLd = [
@@ -52,6 +56,7 @@ const jsonLd = [
     <div class="wrap body">
       <div class="copy">
         {s.body.map((p) => <p>{p}</p>)}
+        {extra.map((src) => <img src={src} alt={s.title} loading="lazy" />)}
 
       </div>
       <aside>
