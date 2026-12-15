@@ -91,14 +91,14 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   .intro > p { color: var(--slate); }
   .pdfs { margin-top: 2rem; display: grid; gap: 0.75rem; }
   h3 { font-family: var(--body); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
-  .pdf { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color 0.2s; }
+  .pdf { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: 12px; text-decoration: none; transition: border-color 0.2s; }
   .pdf:hover { border-color: var(--red); }
   .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; flex: none; }
   .pdf strong { display: block; }
   .pdf small { color: var(--slate); }
   .note { font-size: 0.88rem; color: var(--gray); margin-top: 0.5rem; }
 
-  .form { display: grid; gap: 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
+  .form { display: grid; gap: 1.1rem; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
   .row { display: grid; gap: 1.1rem; }
   @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
   label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; }

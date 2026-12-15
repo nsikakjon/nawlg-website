@@ -75,7 +75,7 @@ import { patron, management } from '../../data/team';
   .timeline p { color: var(--slate); }
   .pillars { display: grid; gap: 1.25rem; }
   @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
-  .pillar { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+  .pillar { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); border: 1px solid var(--glass-edge); border-radius: var(--radius); padding: 2rem; }
   .pillar .idx { color: var(--red); font-weight: 700; font-family: var(--display); }
   .pillar h3 { font-size: 1.5rem; margin: 0.75rem 0; }
   .pillar p { color: var(--slate); }
@@ -87,7 +87,7 @@ import { patron, management } from '../../data/team';
   .struct li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
   .struct li::before { content: '— '; color: var(--red); }
   .biz { display: grid; gap: 0.75rem; align-content: start; }
-  .biz a { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-decoration: none; transition: border-color 0.25s, background 0.25s; }
+  .biz a { display: grid; gap: 0.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); text-decoration: none; transition: border-color 0.25s, background 0.25s; }
   .biz a:hover { border-color: var(--red); background: var(--white); }
   .biz small { color: var(--red); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
   .biz strong { font-family: var(--display); font-stretch: 112%; font-size: 1.2rem; }
