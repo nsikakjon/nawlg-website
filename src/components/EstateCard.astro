@@ -1,6 +1,7 @@
 ---
 import Photo from './Photo.astro';
-import { type Estate, estateImages, estateTypes } from '../data/estates';
+import { type Estate, estateImages, estateTypes, estateBeds, estateMinPrice } from '../data/estates';
+import { money } from '../data/format';
 interface Props { estate: Estate; index: number; }
 const { estate: e, index } = Astro.props;
 const imgs = estateImages(e.slug);
@@ -9,6 +10,9 @@ const imgs = estateImages(e.slug);
   class="card reveal"
   data-region={e.region}
   data-types={estateTypes(e).join('|')}
+  data-city={e.city}
+  data-beds={estateBeds(e).join('|')}
+  data-min={estateMinPrice(e) ?? ''}
   data-search={[e.name, e.location, e.city, e.state, e.region, e.status, e.summary, ...(e.units ?? [])].join(' ').toLowerCase()}
 >
   <a href={`/estates/${e.slug}/`} class="media" aria-label={`View ${e.name}`}>
@@ -23,7 +27,7 @@ const imgs = estateImages(e.slug);
     </div>
     <h3><a href={`/estates/${e.slug}/`}>{e.name}</a></h3>
     <p>{e.summary}</p>
-    {e.pricing && <p class="price">{e.pricing}</p>}
+    {e.pricing && <p class="price" set:html={money(e.pricing)} />}
     <div class="actions">
       <a class="btn btn--red btn--sm" href={`/estates/${e.slug}/#subscribe`}>Subscribe</a>
       <a class="btn btn--ghost btn--sm" href={`/estates/${e.slug}/`}>View estate</a>

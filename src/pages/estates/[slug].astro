@@ -1,4 +1,5 @@
 ---
+import { money } from '../../data/format';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Gallery from '../../components/Gallery.astro';
@@ -82,10 +83,10 @@ const jsonLd = [
       <dl class="facts">
         <div><dt>Location</dt><dd>{e.location}</dd></div>
         <div><dt>Status</dt><dd>{e.status}</dd></div>
-        {e.pricing && <div><dt>Pricing</dt><dd>{e.pricing}</dd></div>}
+        {e.pricing && <div><dt>Pricing</dt><dd set:html={money(e.pricing)} /></div>}
         {e.units && <div><dt>Unit types</dt><dd>{e.units.join(', ')}</dd></div>}
         <div><dt>Infrastructure</dt><dd>{e.amenities.join(' · ')}</dd></div>
-        {e.formFees && <div><dt>Form fees</dt><dd>{e.formFees}</dd></div>}
+        {e.formFees && <div><dt>Form fees</dt><dd set:html={money(e.formFees)} /></div>}
         {forms.map((f) => <div><dt>{f.label}</dt><dd>{[f.audience, f.fee && `Form fee ${f.fee}`].filter(Boolean).join(' · ') || 'Available'}</dd></div>)}
       </dl>
     </div>
@@ -172,5 +173,5 @@ const jsonLd = [
   .price-table caption { caption-side: top; text-align: left; padding: 1.1rem 1.25rem; background: transparent; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--line); }
   .price-table th, .price-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
   .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
-  .price-table td { text-align: right; font-family: var(--display); font-stretch: 112%; font-weight: 600; white-space: nowrap; }
+  .price-table td { text-align: right; font-family: var(--display); font-stretch: 112%; font-weight: 600; white-space: nowrap; color: var(--red); }
 </style>
