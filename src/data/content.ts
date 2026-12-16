@@ -3,7 +3,7 @@ import { estates } from './estates';
 export const stats = [
   { value: '2010', label: 'Established' },
   { value: String(estates.length), label: 'Estates & schemes nationwide' },
-  { value: '5', label: 'Operating businesses' },
+  { value: '4', label: 'Operating businesses' },
   { value: '106', label: 'Army hospitals supplied by NADMACO' },
 ];
 
@@ -16,7 +16,7 @@ export const pillars = [
 export const history = [
   { year: '2008', text: 'Army Welfare Holdings Limited is set up to coordinate the Nigerian Army’s welfare ventures.' },
   { year: '2010', text: 'NAWL/G is established as its successor, taking over the NA Post Exchange, the drugs manufacturing unit, NA Properties, the Welfare Insurance Scheme and the post-service housing and savings companies.' },
-  { year: 'Today', text: 'NAWL/G is mandated to run business ventures on behalf of the Nigerian Army to grow its welfare portfolio, in housing, pharmaceuticals, printing, gas and hospitality.' },
+  { year: 'Today', text: 'NAWL/G is mandated to run business ventures on behalf of the Nigerian Army to grow its welfare portfolio, in housing, pharmaceuticals, printing and gas.' },
 ];
 
 export const structure = [
@@ -103,18 +103,6 @@ export const subsidiaries: Business[] = [
       'More outlets are planned in Kaduna, Jaji, Lagos, Ogun, Enugu and Onitsha.',
     ],
     list: { title: 'Planned outlets', items: ['Kaduna', 'Jaji', 'Lagos', 'Ogun', 'Enugu', 'Onitsha'] },
-  },
-  {
-    slug: 'hospitality',
-    title: 'Command Guest Houses & Tarkwa Bay',
-    short: 'Hospitality',
-    text: 'Secure accommodation at Command Guest Houses in six cities, and the Tarkwa Bay beach resort in Lagos.',
-    offers: ['Command Guest Houses in 6 cities', 'Tarkwa Bay beach resort', 'Events and conferences'],
-    body: [
-      'NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, offering secure, comfortable rooms for officers, soldiers, families and civilian guests.',
-      'In Lagos, the Tarkwa Bay beach resort offers a weekend escape for service families and the public.',
-    ],
-    list: { title: 'Command Guest Houses', items: ['Abuja', 'Bauchi', 'Gusau', 'Lagos', 'Maiduguri', 'Yola'] },
   },
 ];
 

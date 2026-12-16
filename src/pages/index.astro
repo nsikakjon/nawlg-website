@@ -29,7 +29,7 @@ const jsonLd = [
 ---
 <Base
   title="Housing Estates & Welfare Enterprises of the Nigerian Army"
-  description="NAWL/G builds secure housing estates in Ibadan, Enugu, Lagos, Owerri, Port Harcourt and Abuja for serving personnel, veterans and the public, alongside pharmaceuticals, printing, LPG and guest houses."
+  description="NAWL/G builds secure housing estates in Ibadan, Enugu, Lagos, Owerri, Port Harcourt and Abuja for serving personnel, veterans and the public, alongside pharmaceuticals, printing and LPG."
   jsonLd={jsonLd}
 >
   <!-- HERO -->
@@ -42,7 +42,7 @@ const jsonLd = [
       <div class="hero-copy">
         <span class="eyebrow">Nigerian Army Welfare Limited by Guarantee</span>
         <h1>Building welfare.<br /><span class="red">Building homes.</span></h1>
-        <p class="lead">Sustainable commercial ventures in housing, healthcare, printing, clean energy and hospitality, built to secure the wellbeing of serving personnel, veterans and their families.</p>
+        <p class="lead">Sustainable commercial ventures in housing, healthcare, printing and clean energy, built to secure the wellbeing of serving personnel, veterans and their families.</p>
         <div class="ctas">
           <a class="btn btn--red" href="/estates/">Explore our estates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="/services/">What we do</a>
@@ -121,7 +121,7 @@ const jsonLd = [
           <span class="eyebrow">Core subsidiaries</span>
           <h2>A diversified portfolio serving soldiers and society.</h2>
         </div>
-        <p>Five businesses, one purpose: every return is reinvested in the welfare of Nigerian Army personnel.</p>
+        <p>Four businesses, one purpose: every return is reinvested in the welfare of Nigerian Army personnel.</p>
       </div>
       <div class="subs">
         {subsidiaries.map((s, i) => (
@@ -345,7 +345,7 @@ const jsonLd = [
 
   .subs { display: grid; gap: 1.25rem; }
   @media (min-width: 700px) { .subs { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .subs { grid-template-columns: repeat(6, 1fr); } .sub { grid-column: span 2; } .sub:nth-child(-n+2) { grid-column: span 3; } }
+  @media (min-width: 1100px) { .subs { grid-template-columns: repeat(6, 1fr); } .sub { grid-column: span 3; } }
   .sub { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.75rem 0.75rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); transition: border-color 0.25s, background 0.25s, transform 0.25s; }
   .sub:hover { border-color: var(--red); background: var(--white); transform: translateY(-3px); }
   .sub > :not(a:first-child) { margin-inline: 1rem; }

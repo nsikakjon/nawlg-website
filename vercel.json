@@ -51,6 +51,11 @@
       "source": "/estates/regional-estates/",
       "destination": "/estates/gombe/",
       "permanent": true
+    },
+    {
+      "source": "/services/hospitality/",
+      "destination": "/services/",
+      "permanent": true
     }
   ]
 }
