@@ -289,7 +289,7 @@ export const estates: Estate[] = [
     status: 'Pioneer scheme',
     summary: 'The pioneer mass housing scheme on the Airport Road corridor.',
     description:
-      'The pioneer mass housing and residential allocation scheme along the Airport Road corridor, Abuja.',
+      'The pioneer mass housing and residential allocation scheme along the Airport Road corridor, Abuja: a gated, completed estate of detached family homes.',
     pricing: 'Residential allocations',
     amenities: ['Roads', 'Power', 'Water'],
     forms: [],
@@ -304,7 +304,7 @@ export const estates: Estate[] = [
     status: 'Residential development',
     summary: 'Modern housing units in Idu, Abuja.',
     description:
-      'A strategically located residential development in Idu, Abuja, featuring modern housing units and infrastructure.',
+      'A strategically located, gated residential development in Idu, Abuja, featuring modern housing units and infrastructure.',
     pricing: 'Modern housing units',
     amenities: ['Roads', 'Power', 'Water'],
     forms: [],

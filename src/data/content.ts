@@ -3,7 +3,7 @@ import { estates } from './estates';
 export const stats = [
   { value: '2010', label: 'Established' },
   { value: String(estates.length), label: 'Estates & schemes nationwide' },
-  { value: '5', label: 'Operating businesses' },
+  { value: '4', label: 'Operating businesses' },
   { value: '106', label: 'Army hospitals supplied by NADMACO' },
 ];
 
@@ -16,7 +16,7 @@ export const pillars = [
 export const history = [
   { year: '2008', text: 'Army Welfare Holdings Limited is set up to coordinate the Nigerian Army’s welfare ventures.' },
   { year: '2010', text: 'NAWL/G is established as its successor, taking over the NA Post Exchange, the drugs manufacturing unit, NA Properties, the Welfare Insurance Scheme and the post-service housing and savings companies.' },
-  { year: 'Today', text: 'NAWL/G is mandated to run business ventures on behalf of the Nigerian Army to grow its welfare portfolio, in housing, pharmaceuticals, printing, gas and hospitality.' },
+  { year: 'Today', text: 'NAWL/G is mandated to run business ventures on behalf of the Nigerian Army to grow its welfare portfolio, in housing, pharmaceuticals, printing and gas.' },
 ];
 
 export const structure = [
@@ -104,18 +104,6 @@ export const subsidiaries: Business[] = [
     ],
     list: { title: 'Planned outlets', items: ['Kaduna', 'Jaji', 'Lagos', 'Ogun', 'Enugu', 'Onitsha'] },
   },
-  {
-    slug: 'hospitality',
-    title: 'Command Guest Houses & Tarkwa Bay',
-    short: 'Hospitality',
-    text: 'Secure accommodation at Command Guest Houses in six cities, and the Tarkwa Bay beach resort in Lagos.',
-    offers: ['Command Guest Houses in 6 cities', 'Tarkwa Bay beach resort', 'Events and conferences'],
-    body: [
-      'NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, offering secure, comfortable rooms for officers, soldiers, families and civilian guests.',
-      'In Lagos, the Tarkwa Bay beach resort offers a weekend escape for service families and the public.',
-    ],
-    list: { title: 'Command Guest Houses', items: ['Abuja', 'Bauchi', 'Gusau', 'Lagos', 'Maiduguri', 'Yola'] },
-  },
 ];
 
 export const steps = [
@@ -135,16 +123,15 @@ export const news = [
     href: '/estates/yaba-lagos/',
   },
   {
-    tag: 'Estates',
-    title: 'Site works accelerate in Enugu, Port Harcourt and Owerri',
-    text: 'Structural works continue at Enugu Phase 1 and Port Harcourt GRA, while drainage and building works progress at the Owerri SmartCity.',
-    image: '/images/estates/enugu-phase-1/thumb/15-site-aerial.jpg',
-    href: '/estates/enugu-phase-1/',
+    tag: 'Projects',
+    title: 'A new NAWL/G hotel rises in Enugu',
+    text: 'The multi-storey frame of the new NAWL/G hotel is up in Enugu, adding hospitality to the Group\'s growing portfolio in the South East.',
+    image: '/images/projects/enugu-hotel.jpg',
   },
   {
     tag: 'NAPEX',
-    href: '/services/',
-    title: 'COAS commissions new NAPEX super store in Ikeja, Lagos',
-    text: 'In December 2025 Lt Gen Waidi Shaibu opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after NAWL/G remodelled the NAPEX supermarket at Ojo Cantonment in June.',
+    title: 'NAPEX expands: new super store in Ikeja, another rising in Enugu',
+    text: 'In December 2025 the COAS opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after the Ojo NAPEX remodel in June. Work is now under way on a new NAPEX store in Enugu.',
+    image: '/images/projects/napex-enugu.jpg',
   },
 ];
