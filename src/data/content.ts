@@ -123,16 +123,15 @@ export const news = [
     href: '/estates/yaba-lagos/',
   },
   {
-    tag: 'Estates',
-    title: 'Site works accelerate in Enugu, Port Harcourt and Owerri',
-    text: 'Structural works continue at Enugu Phase 1 and Port Harcourt GRA, while drainage and building works progress at the Owerri SmartCity.',
-    image: '/images/estates/enugu-phase-1/thumb/15-site-aerial.jpg',
-    href: '/estates/enugu-phase-1/',
+    tag: 'Projects',
+    title: 'A new NAWL/G hotel rises in Enugu',
+    text: 'The multi-storey frame of the new NAWL/G hotel is up in Enugu, adding hospitality to the Group\'s growing portfolio in the South East.',
+    image: '/images/projects/enugu-hotel.jpg',
   },
   {
     tag: 'NAPEX',
-    href: '/services/',
-    title: 'COAS commissions new NAPEX super store in Ikeja, Lagos',
-    text: 'In December 2025 Lt Gen Waidi Shaibu opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after NAWL/G remodelled the NAPEX supermarket at Ojo Cantonment in June.',
+    title: 'NAPEX expands: new super store in Ikeja, another rising in Enugu',
+    text: 'In December 2025 the COAS opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after the Ojo NAPEX remodel in June. Work is now under way on a new NAPEX store in Enugu.',
+    image: '/images/projects/napex-enugu.jpg',
   },
 ];
