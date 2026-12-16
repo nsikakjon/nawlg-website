@@ -68,6 +68,7 @@ export const subsidiaries: Business[] = [
     body: [
       'NADMACO, formerly the Nigerian Army Small Scale Drugs Manufacturing Unit in Lagos, was established in 1994 and began production in 1998 with four product lines: Nacemol, Naramin, Nabco and Navic. It now makes 18.',
       'Starting capacity was 760 million tablets and 80 million capsules a year, and it has since grown about threefold. NADMACO has supplied 106 Nigerian Army hospitals and medical facilities under the NHIS, as well as SURE-P, the DSS clinic, the Nigeria Immigration Service and the Niger State Government. Since 2016 it has produced first aid kits for troops on Operation LAFIYA DOLE, and it takes on contract manufacturing for other companies.',
+      'In July 2023 the Chief of Army Staff laid the foundation of a new NADMACO drug manufacturing plant at the Epe Military Cantonment in Lagos, a partnership between NAWL/G and UZ Carlson Pharmaceutical Limited backed by a €10.7 million investment. The plant is set to expand local production of quality, affordable medicines and help keep counterfeit drugs out of Army medical centres.',
     ],
     facts: [
       { value: '1994', label: 'Established' },
@@ -141,9 +142,9 @@ export const news = [
     href: '/estates/enugu-phase-1/',
   },
   {
-    tag: 'Welfare',
+    tag: 'NAPEX',
     href: '/services/',
-    title: 'NAWL/G scales subsidised LPG and Command Guest Houses',
-    text: 'Alongside its Abuja gas plant and NADMACO, NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, and the Tarkwa Bay beach resort.',
+    title: 'COAS commissions new NAPEX super store in Ikeja, Lagos',
+    text: 'In December 2025 Lt Gen Waidi Shaibu opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after NAWL/G remodelled the NAPEX supermarket at Ojo Cantonment in June.',
   },
 ];

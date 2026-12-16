@@ -35,6 +35,8 @@ export interface Estate {
   forms: EstateForm[];
   /** Lower numbers are pinned to the top of every listing. */
   priority?: number;
+  /** Site video (mp4 under /public), shown on the estate page. */
+  video?: { src: string; poster: string; title: string };
   featured?: boolean;
 }
 
@@ -245,18 +247,19 @@ export const estates: Estate[] = [
   },
   {
     slug: 'onitsha',
-    name: 'NAWL/G Housing Estate, Onitsha',
+    name: 'NAWL/G Smart Estate, Onitsha',
     location: 'Onitsha, Anambra',
     city: 'Onitsha',
     state: 'Anambra',
     region: 'South East',
-    status: 'Mass housing scheme',
-    summary: 'A NAWL/G mass housing scheme in the commercial city of Onitsha.',
+    status: 'Under construction',
+    summary: 'Duplexes rising on a laid-out estate with graded roads in the commercial city of Onitsha.',
     description:
-      'A NAWL/G mass housing scheme in Onitsha, extending home ownership for personnel and the public to Anambra State. Contact the estates desk for available units and prices.',
+      'The NAWL/G Smart Estate in Onitsha brings home ownership for personnel and the general public to Anambra State. The estate is laid out with graded roads and demarcated plots, and the first blocks of two-storey duplexes are already roofed. Contact the estates desk for available units and prices.',
     pricing: 'Details on request',
-    amenities: ['Roads'],
+    amenities: ['Graded roads', 'Demarcated plots'],
     forms: [],
+    video: { src: '/video/onitsha-site.mp4', poster: '/images/estates/onitsha/01-site-aerial-view-of-houses.jpg', title: 'Drone tour of the NAWL/G Smart Estate, Onitsha' },
   },
   {
     slug: 'gombe',
