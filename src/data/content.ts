@@ -142,9 +142,9 @@ export const news = [
     href: '/estates/enugu-phase-1/',
   },
   {
-    tag: 'Welfare',
+    tag: 'NAPEX',
     href: '/services/',
-    title: 'NAWL/G scales subsidised LPG and Command Guest Houses',
-    text: 'Alongside its Abuja gas plant and NADMACO, NAWL/G runs Command Guest Houses in Abuja, Bauchi, Gusau, Lagos, Maiduguri and Yola, and the Tarkwa Bay beach resort.',
+    title: 'COAS commissions new NAPEX super store in Ikeja, Lagos',
+    text: 'In December 2025 Lt Gen Waidi Shaibu opened the NAWL/G-built NAPEX super store at TA Lagbaja Cantonment, Ikeja, after NAWL/G remodelled the NAPEX supermarket at Ojo Cantonment in June.',
   },
 ];
