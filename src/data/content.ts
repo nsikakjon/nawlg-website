@@ -68,6 +68,7 @@ export const subsidiaries: Business[] = [
     body: [
       'NADMACO, formerly the Nigerian Army Small Scale Drugs Manufacturing Unit in Lagos, was established in 1994 and began production in 1998 with four product lines: Nacemol, Naramin, Nabco and Navic. It now makes 18.',
       'Starting capacity was 760 million tablets and 80 million capsules a year, and it has since grown about threefold. NADMACO has supplied 106 Nigerian Army hospitals and medical facilities under the NHIS, as well as SURE-P, the DSS clinic, the Nigeria Immigration Service and the Niger State Government. Since 2016 it has produced first aid kits for troops on Operation LAFIYA DOLE, and it takes on contract manufacturing for other companies.',
+      'In July 2023 the Chief of Army Staff laid the foundation of a new NADMACO drug manufacturing plant at the Epe Military Cantonment in Lagos, a partnership between NAWL/G and UZ Carlson Pharmaceutical Limited backed by a €10.7 million investment. The plant is set to expand local production of quality, affordable medicines and help keep counterfeit drugs out of Army medical centres.',
     ],
     facts: [
       { value: '1994', label: 'Established' },
