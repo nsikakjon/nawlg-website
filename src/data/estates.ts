@@ -153,10 +153,11 @@ export const estates: Estate[] = [
     status: 'Construction ongoing',
     summary: 'Contemporary duplexes in the Port Harcourt GRA.',
     description:
-      'A strategic South-South residential development in the Port Harcourt GRA, offering contemporary duplexes for serving and retired personnel and civilian investors. Structural works and sand filling are ongoing on site.',
+      'A strategic South-South residential development in the Port Harcourt GRA, offering contemporary duplexes for serving and retired personnel and civilian investors. Sand filling is complete and blockwork walls are rising across the site.',
     pricing: 'Residential housing · details on request',
     amenities: ['Roads', 'Water'],
     forms: [],
+    video: { src: '/video/port-harcourt-gra-site.mp4', poster: '/images/estates/port-harcourt-gra/20-site-ground-floor.jpg', title: 'Walk-through of construction at Port Harcourt GRA' },
     priority: 6,
   },
   {
