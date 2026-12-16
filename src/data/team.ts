@@ -59,3 +59,8 @@ export const board: BoardSeat[] = [
   { role: 'Member', title: 'Executive Director, Finance, NAWL/G', name: management[2].name },
   { role: 'Secretary', title: 'Group Company Secretary', name: management[3].name },
 ];
+
+export const marketing: Person[] = [
+  { name: 'Theresa Enenuvwedia', role: 'Marketing', short: 'Marketing', photo: '/images/team/marketing-enenuvwedia.jpg' },
+  { name: 'Judith Obinwa', role: 'Marketing', short: 'Marketing', photo: '/images/team/marketing-obinwa.jpg' },
+];

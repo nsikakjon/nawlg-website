@@ -7,7 +7,7 @@ import BizMedia from '../components/BizMedia.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site, tel } from '../data/site';
 import { sortedEstates, estateImages, estates } from '../data/estates';
-import { patron, management } from '../data/team';
+import { patron, management, marketing } from '../data/team';
 import { stats, pillars, subsidiaries, steps, news } from '../data/content';
 
 const featured = sortedEstates.slice(0, 9);
@@ -218,6 +218,19 @@ const jsonLd = [
       <h3 class="sub-h">Management</h3>
       <div class="team">
         {management.map((m) => (
+          <article class="member reveal">
+            <Headshot person={m} />
+            <div class="member-body">
+              <span class="short">{m.short}</span>
+              <h4>{m.name}</h4>
+              <p>{m.role}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h3 class="sub-h">Marketing team</h3>
+      <div class="team">
+        {marketing.map((m) => (
           <article class="member reveal">
             <Headshot person={m} />
             <div class="member-body">

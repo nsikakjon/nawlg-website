@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Headshot from '../../components/Headshot.astro';
 import { pillars, history, structure, subsidiaries } from '../../data/content';
-import { patron, management, board } from '../../data/team';
+import { patron, management, board, marketing } from '../../data/team';
 ---
 <Base
   title="About NAWL/G: History, Mission and Leadership"
@@ -64,7 +64,22 @@ import { patron, management, board } from '../../data/team';
     </div>
   </section>
 
-  <section class="section section--white" id="board">
+  <section class="section section--white" id="marketing">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Marketing team</span><h2>Your first point of contact.</h2></div></div>
+      <div class="team">
+        {marketing.map((m) => (
+          <article class="member reveal">
+            <Headshot person={m} />
+            <h3>{m.name}</h3>
+            <p>{m.role}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="board">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Board and management</span>
